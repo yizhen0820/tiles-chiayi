@@ -408,7 +408,7 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
   <p class="hero-desc">一塊磚，藏著一個家族的願望；<br>一朵花，說著一段無法言傳的故事。<br><br>從日治時期的彩色釉磚，到今日的文化珍藏，<br>台灣花磚是刻在泥土裡的詩。</p>
   <div class="hero-cta">
     <a href="#collection" class="cta-btn cta-p">探 索 花 磚</a>
-    <a href="#quiz" class="cta-btn cta-s">開 始 測 驗</a>
+    <a href="#quiz" class="cta-btn cta-s" onclick="startFromCover(event)">開 始 測 驗</a>
   </div>
   <div class="hero-scroll"><div class="scl"></div><span>向 下 探 索</span></div>
 </div>
@@ -1999,13 +1999,27 @@ var todayColorId = null;
   });
 })();
 
+// 精準捲動：停在目前顯示中的那個白色大方框（色彩選擇／題目／結果／花磚牆）
+function _absTop(el) {            // 不受 fadeUp 動畫 transform 影響的絕對位置
+  var t = 0;
+  while (el) { t += el.offsetTop; el = el.offsetParent; }
+  return t;
+}
 function scrollToQuiz() {
   setTimeout(function(){
-    var qz = document.getElementById('quiz');
-    if (!qz) return;
-    var top = qz.getBoundingClientRect().top + window.pageYOffset - 56;
-    window.scrollTo({top: top, behavior: 'smooth'});
-  }, 50);
+    var scr = document.querySelector('.qscreen.active');
+    var el = (scr && (scr.querySelector('.qcard') || scr)) || document.getElementById('quiz');
+    if (!el) return;
+    window.scrollTo({top: _absTop(el) - 76, behavior: 'smooth'});
+  }, 120);
+}
+
+// 封面「開始測驗」：直接停在「今天的你，最像哪個顏色？」的方框
+function startFromCover(e) {
+  if (e) e.preventDefault();
+  var c = document.getElementById('qs-color');
+  if (c && c.classList.contains('active')) { scrollToQuiz(); }
+  else { restartQuiz(); }
 }
 
 function goToQuiz() {
