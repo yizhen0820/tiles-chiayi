@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>花磚圖鑑 · 台灣花磚</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Taiwan Tiles</a>
+  <div class="nav-links">
+    <a href="culture.html">文 化</a>
+    <a href="history.html">歷 史</a>
+    <a href="craft.html">工 藝</a>
+    <a href="collection.html" class="active">花 磚 圖 鑑</a>
+    <a href="quiz.html">花 磚 測 驗</a>
+    <a href="cards.html">性 格 卡 牌</a>
+    <a href="game.html">小 遊 戲</a>
+    <a href="wall.html">我 的 花 磚 牆</a>
+  </div>
+</nav>
+
+<main class="pg">
+<div class="section">
+  <div class="section-inner" id="collection">
+    <div class="sec-eye">C O L L E C T I O N &nbsp;·&nbsp; 花 的 圖 鑑</div>
+    <h2 class="sec-title">花磚圖鑑</h2>
+    <p class="sec-desc">點擊每塊花磚，探索它的花語、情緒傾向、象徵意義與歷史典故。</p>
+    <div class="coll-tabs">
+      <button class="tab-btn active" onclick="switchTab('flowers',this)">花 卉 磚</button>
+      <button class="tab-btn" onclick="switchTab('animals',this)">動 物 磚</button>
+      <button class="tab-btn" onclick="switchTab('museum',this)">組 合 磚 ｜ 花 ＋ 動 物</button>
+    </div>
+    <div class="tab-content active flowers-grid" id="tab-flowers"></div>
+    <div class="tab-content animals-grid" id="tab-animals"></div>
+    <div class="tab-content museum-grid" id="tab-museum"></div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="footer-logo">台灣花磚 · Taiwan Tile</div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLBOutside(event)">
+  <div class="lb-card" id="lb-content">
+    <button class="lb-close" onclick="closeLightbox()">✕ 關 閉</button>
+    <div class="lb-tile" id="lb-tile"></div>
+    <div class="lb-name" id="lb-name"></div>
+    <div class="lb-latin" id="lb-latin"></div>
+    <div class="lb-fl" id="lb-fl"></div>
+    <div class="lb-emo-box"><div class="lb-emo-lbl">情 緒 傾 向</div><div class="lb-emo-body" id="lb-emo"></div><div class="lb-colors" id="lb-colors"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">象 徵 意 義</div><div class="lb-sbody" id="lb-sym"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">花 磚 歷 史 典 故</div><div class="lb-sbody" id="lb-hist"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">與 你 相 配 的 花 磚</div><div class="lb-compat" id="lb-compat"></div></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

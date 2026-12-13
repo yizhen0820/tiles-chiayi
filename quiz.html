@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>花磚測驗 · 台灣花磚</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Taiwan Tiles</a>
+  <div class="nav-links">
+    <a href="culture.html">文 化</a>
+    <a href="history.html">歷 史</a>
+    <a href="craft.html">工 藝</a>
+    <a href="collection.html">花 磚 圖 鑑</a>
+    <a href="quiz.html" class="active">花 磚 測 驗</a>
+    <a href="cards.html">性 格 卡 牌</a>
+    <a href="game.html">小 遊 戲</a>
+    <a href="wall.html">我 的 花 磚 牆</a>
+  </div>
+</nav>
+
+<main class="pg">
+<div class="section quiz-section" id="quiz">
+  <div class="section-inner">
+    <div class="sec-eye">P E R S O N A L I T Y &nbsp;·&nbsp; 花 磚 測 驗</div>
+    <h2 class="sec-title">你是哪朵花磚上的花？</h2>
+    <p class="sec-desc">大五人格是你的底色，今日情緒是今天的釉色，SEL 是每天反覆入窯的過程。三個東西合在一起，才是真正屬於你的磚。</p>
+    <div class="b5-panel fade-in" id="b5-panel"></div>
+    <div style="max-width:680px;margin:0 auto;">
+
+      <!-- ── SCREEN 0：今日情緒色彩 ── -->
+      <div class="qscreen active" id="qs-color">
+        <div class="qcard">
+          <p class="q-eye">S T E P &nbsp; 0 1 &nbsp;·&nbsp; 今 日 情 緒 色 彩</p>
+          <h3 class="q-main-t" style="font-size:22px;letter-spacing:4px;">今天的你，<br>最像哪個顏色？</h3>
+          <div class="divider"><div class="div-line"></div><span class="div-sym">❀</span><div class="div-line"></div></div>
+          <p class="q-body" style="font-size:12.5px;">不要想太多，用直覺選。<br>顏色沒有好壞，每一個都是今天真實的你。<br>這個選擇會影響後面的結果——<br>因為情緒是流動的，你今天的狀態很重要。</p>
+          <div class="color-picker-grid" id="color-picker"></div>
+          <div class="color-selected-info" id="color-info" style="display:none;">
+            <div class="csi-swatch" id="csi-swatch"></div>
+            <div class="csi-text">
+              <div class="csi-name" id="csi-name"></div>
+              <div class="csi-desc" id="csi-desc"></div>
+            </div>
+          </div>
+          <div class="divider"><div class="div-line"></div><span class="div-sym">✦</span><div class="div-line"></div></div>
+          <button class="q-start" id="color-next-btn" onclick="goToQuiz()" disabled style="opacity:0.4;"><span>選好了，繼續測驗 →</span></button>
+        </div>
+      </div>
+
+      <!-- ── SCREEN 1：大五人格問題 ── -->
+      <div class="qscreen" id="qs-quiz">
+        <div class="qcard" id="qcard-main">
+          <div class="q-meta">
+            <span class="q-num-lbl" id="q-num">第 1 題</span>
+            <div class="q-prog-o"><div class="q-prog-i" id="q-prog" style="width:0%"></div></div>
+            <span class="q-num-lbl" id="q-of">共 10 題</span>
+          </div>
+          <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:12px;">
+            <div class="today-color-dot" id="today-dot"></div>
+            <span style="font-size:9px;letter-spacing:3px;color:var(--ink2);opacity:0.5;">今日色彩</span>
+          </div>
+          <div class="q-ctx" id="q-ctx"></div>
+          <div class="q-question" id="q-text"></div>
+          <div class="opts-grid" id="q-opts"></div>
+        </div>
+      </div>
+
+      <!-- ── SCREEN 2：結果 ── -->
+      <div class="qscreen" id="qs-result">
+        <div class="qcard" id="r-card">
+          <p class="q-eye">你 的 花 磚 花 語</p>
+          <div class="r-tile-wrap" id="r-tile"></div>
+          <div class="r-name" id="r-name"></div>
+          <div class="r-latin" id="r-latin"></div>
+          <div class="r-traits" id="r-traits"></div>
+          <div id="r-combined-banner" style="display:none;padding:18px 22px;margin-bottom:18px;"></div>
+          <div class="divider"><div class="div-line"></div><span class="div-sym">❀</span><div class="div-line"></div></div>
+
+          <!-- 底色＋今日色彩的動態說明 -->
+          <div class="dynamic-bridge" id="r-bridge">
+            <div class="db-label">底 色 ✕ 今 日 釉 色</div>
+            <div class="db-colors" id="db-colors"></div>
+            <div class="db-text" id="db-text"></div>
+          </div>
+
+          <!-- 大五分析 -->
+          <div class="emo-box">
+            <div class="emo-lbl">大 五 人 格 — 你 的 底 色</div>
+            <div class="emo-b5" id="r-b5"></div>
+            <div class="emo-body" id="r-b5-body"></div>
+            <div class="emo-colors" id="r-emo-colors"></div>
+          </div>
+
+          <!-- 花語 + 象徵 -->
+          <div class="rsec"><div class="rsec-title" id="rt1">花 語</div><div class="fl-tags" id="r-fl"></div></div>
+          <div class="rsec"><div class="rsec-title" id="rt2">象 徵 意 義</div><div class="rsec-body" id="r-sym"></div></div>
+
+          <div class="divider"><div class="div-line"></div><span class="div-sym">✦</span><div class="div-line"></div></div>
+
+          <!-- SEL：色彩心理學 -->
+          <div class="sel-block">
+            <div class="sel-block-title"><span class="sel-icon">◈</span>色 彩 心 理 學</div>
+            <div class="sel-color-row" id="r-color-row"></div>
+            <div class="sel-color-desc" id="r-color-desc"></div>
+          </div>
+
+          <!-- SEL：情緒觸發地圖 -->
+          <div class="sel-block">
+            <div class="sel-block-title"><span class="sel-icon">◈</span>情 緒 觸 發 地 圖</div>
+            <div class="sel-trigger-intro">以下是你這個人格類型在不同情境中，最容易被觸發的情緒反應。了解自己的觸發模式，是情緒管理的第一步。</div>
+            <div class="sel-triggers" id="r-triggers"></div>
+          </div>
+
+          <!-- SEL：五力分布 -->
+          <div class="sel-block">
+            <div class="sel-block-title"><span class="sel-icon">◈</span>SEL 五 力 分 布</div>
+            <div class="sel-radar-desc">社會情緒學習（SEL）包含五大核心能力，以下是你在每個維度上的相對傾向。</div>
+            <div class="sel-bars" id="r-sel-bars"></div>
+          </div>
+
+          <!-- 今日 SEL 任務 -->
+          <div class="today-task-block" id="r-task-block">
+            <div class="ttb-label">今 日 SEL 任 務</div>
+            <div class="ttb-sub" id="ttb-sub"></div>
+            <div class="ttb-task" id="ttb-task"></div>
+            <div class="ttb-why" id="ttb-why"></div>
+            <div class="ttb-done">
+              <button class="ttb-done-btn" onclick="completeTask()">✓ &nbsp; 我 完 成 了 今 天 的 任 務</button>
+            </div>
+          </div>
+
+          <!-- SEL：情緒調節建議 -->
+          <div class="sel-block">
+            <div class="sel-block-title"><span class="sel-icon">◈</span>情 緒 調 節 建 議</div>
+            <div class="sel-reg-intro" id="r-reg-intro"></div>
+            <div class="sel-regs" id="r-regs"></div>
+          </div>
+
+          <!-- 情緒模式 / 典故 / 幸運色 / 相配 -->
+          <div class="rsec"><div class="rsec-title" id="rt3">情 緒 模 式</div><div class="rsec-body" id="r-emo"></div></div>
+          <div class="rsec"><div class="rsec-title" id="rt4">花 磚 歷 史 典 故</div><div class="rsec-body" id="r-hist"></div></div>
+          <div class="rsec"><div class="rsec-title" id="rt5">幸 運 色</div><div class="lucky-row" id="r-lucky"></div></div>
+          <div class="rsec"><div class="rsec-title" id="rt6">與 你 相 配 的 花 磚</div><div class="compat-row" id="r-compat"></div></div>
+
+          <button class="ttb-wall-btn" onclick="goToWall()">❀ &nbsp; 把 今 天 加 入 我 的 花 磚 牆</button>
+          <button class="retry-btn" onclick="restartQuiz()">↺ &nbsp; 再 測 一 次</button>
+          <button class="dl-card-btn" onclick="downloadCard()">↓ &nbsp; 下 載 我 的 花 磚 卡 牌</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="footer-logo">台灣花磚 · Taiwan Tile</div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLBOutside(event)">
+  <div class="lb-card" id="lb-content">
+    <button class="lb-close" onclick="closeLightbox()">✕ 關 閉</button>
+    <div class="lb-tile" id="lb-tile"></div>
+    <div class="lb-name" id="lb-name"></div>
+    <div class="lb-latin" id="lb-latin"></div>
+    <div class="lb-fl" id="lb-fl"></div>
+    <div class="lb-emo-box"><div class="lb-emo-lbl">情 緒 傾 向</div><div class="lb-emo-body" id="lb-emo"></div><div class="lb-colors" id="lb-colors"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">象 徵 意 義</div><div class="lb-sbody" id="lb-sym"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">花 磚 歷 史 典 故</div><div class="lb-sbody" id="lb-hist"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">與 你 相 配 的 花 磚</div><div class="lb-compat" id="lb-compat"></div></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

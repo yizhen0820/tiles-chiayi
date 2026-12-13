@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的花磚牆 · 台灣花磚</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Taiwan Tiles</a>
+  <div class="nav-links">
+    <a href="culture.html">文 化</a>
+    <a href="history.html">歷 史</a>
+    <a href="craft.html">工 藝</a>
+    <a href="collection.html">花 磚 圖 鑑</a>
+    <a href="quiz.html">花 磚 測 驗</a>
+    <a href="cards.html">性 格 卡 牌</a>
+    <a href="game.html">小 遊 戲</a>
+    <a href="wall.html" class="active">我 的 花 磚 牆</a>
+  </div>
+</nav>
+
+<main class="pg">
+<div class="section quiz-section" id="wall" style="min-height:80vh;">
+  <div class="section-inner">
+    <div style="max-width:680px;margin:0 auto;">
+      <div class="qscreen active" id="qs-wall">
+        <div class="qcard">
+          <p class="q-eye">我 的 花 磚 情 緒 牆</p>
+          <h3 class="q-main-t" style="font-size:20px;letter-spacing:4px;margin-bottom:8px;">你走過的每一天</h3>
+          <p style="font-size:12px;line-height:2;color:var(--ink2);text-align:center;margin-bottom:24px;opacity:0.7;">每一塊磚都是一天的你——底色是你的天性，釉色是那天的情緒。<br>看著這面牆，你會開始看見自己的規律。</p>
+          <div class="wall-grid" id="wall-grid"></div>
+          <div class="wall-stats" id="wall-stats"></div>
+          <div class="divider"><div class="div-line"></div><span class="div-sym">✦</span><div class="div-line"></div></div>
+          <button class="q-start" onclick="location.href='quiz.html'" style="margin-top:8px;"><span>再 記 錄 一 天 →</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="footer-logo">台灣花磚 · Taiwan Tile</div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLBOutside(event)">
+  <div class="lb-card" id="lb-content">
+    <button class="lb-close" onclick="closeLightbox()">✕ 關 閉</button>
+    <div class="lb-tile" id="lb-tile"></div>
+    <div class="lb-name" id="lb-name"></div>
+    <div class="lb-latin" id="lb-latin"></div>
+    <div class="lb-fl" id="lb-fl"></div>
+    <div class="lb-emo-box"><div class="lb-emo-lbl">情 緒 傾 向</div><div class="lb-emo-body" id="lb-emo"></div><div class="lb-colors" id="lb-colors"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">象 徵 意 義</div><div class="lb-sbody" id="lb-sym"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">花 磚 歷 史 典 故</div><div class="lb-sbody" id="lb-hist"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">與 你 相 配 的 花 磚</div><div class="lb-compat" id="lb-compat"></div></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

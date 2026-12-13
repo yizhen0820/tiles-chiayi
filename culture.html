@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文化 · 台灣花磚</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Taiwan Tiles</a>
+  <div class="nav-links">
+    <a href="culture.html" class="active">文 化</a>
+    <a href="history.html">歷 史</a>
+    <a href="craft.html">工 藝</a>
+    <a href="collection.html">花 磚 圖 鑑</a>
+    <a href="quiz.html">花 磚 測 驗</a>
+    <a href="cards.html">性 格 卡 牌</a>
+    <a href="game.html">小 遊 戲</a>
+    <a href="wall.html">我 的 花 磚 牆</a>
+  </div>
+</nav>
+
+<main class="pg">
+<div class="section" id="culture">
+  <div class="section-inner">
+    <div class="sec-eye">C U L T U R E &nbsp;·&nbsp; 磚 的 語 言</div>
+    <h2 class="sec-title">什麼是台灣花磚？</h2>
+    <div class="cult-grid fade-in">
+      <div class="cult-cell"><span class="cc-num">01</span><div class="cc-t">花 磚 的 定 義</div><div class="cc-b">花磚，學術名稱「彩繪壓花瓷磚」，是日治時期（1895—1945）在台灣廣泛使用的裝飾陶磚。以高嶺土為坯、施以彩色釉藥，經攝氏1200度窯燒成形。磚面以手工繪製花卉、幾何紋樣，色彩鮮豔耐久，每塊皆是唯一。</div></div>
+      <div class="cult-cell"><span class="cc-num">02</span><div class="cc-t">起 源 與 傳 入</div><div class="cc-b">花磚最初來自英國與荷蘭的維多利亞式壁磚，隨著日本殖民政府引進西洋建築風格傳入台灣。閩南移民結合自身的民俗花卉圖案，將吉祥紋樣融入磚面，逐漸演化出獨特的台灣式花磚風格。</div></div>
+      <div class="cult-cell"><span class="cc-num">03</span><div class="cc-t">吉 祥 寓 意</div><div class="cc-b">台灣人訂製花磚時從不只看美感。蓮花代表家宅清淨；牡丹象徵富貴圓滿；菊花祈願長壽；梅花讚頌氣節。每一塊磚都是一道無聲的祝福，嵌在廳堂、門楣、灶台，日日守護家人。</div></div>
+      <div class="cult-cell"><span class="cc-num">04</span><div class="cc-t">建 築 中 的 位 置</div><div class="cc-b">花磚常被安置於三合院的正身牆堵、廳堂腰帶、門廊柱腳，以及灶台、水缸旁牆。越重要的位置，花磚的工藝越精緻。「浮雕花磚」層次立體，多用在主廳正牆，是最高規格的裝飾。</div></div>
+      <div class="cult-cell"><span class="cc-num">05</span><div class="cc-t">製 作 工 藝</div><div class="cc-b">傳統花磚流程包含：製坯、乾燥、素燒（900°C）、手工施釉、描繪圖案、二次高溫燒製（1200°C）。最難控制的是釉色——深紅色需含氧化鐵的特殊釉藥，失敗率極高，成品因此格外珍貴。</div></div>
+      <div class="cult-cell"><span class="cc-num">06</span><div class="cc-t">當 代 保 存</div><div class="cc-b">隨著老屋拆遷，花磚面臨消失危機。嘉義「台灣花磚博物館」的典藏最為豐富，至今已保存逾千件孤兒花磚。近年文創設計也積極重製花磚圖案，讓古老工藝在新世代持續發光。</div></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="footer-logo">台灣花磚 · Taiwan Tile</div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLBOutside(event)">
+  <div class="lb-card" id="lb-content">
+    <button class="lb-close" onclick="closeLightbox()">✕ 關 閉</button>
+    <div class="lb-tile" id="lb-tile"></div>
+    <div class="lb-name" id="lb-name"></div>
+    <div class="lb-latin" id="lb-latin"></div>
+    <div class="lb-fl" id="lb-fl"></div>
+    <div class="lb-emo-box"><div class="lb-emo-lbl">情 緒 傾 向</div><div class="lb-emo-body" id="lb-emo"></div><div class="lb-colors" id="lb-colors"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">象 徵 意 義</div><div class="lb-sbody" id="lb-sym"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">花 磚 歷 史 典 故</div><div class="lb-sbody" id="lb-hist"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">與 你 相 配 的 花 磚</div><div class="lb-compat" id="lb-compat"></div></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小遊戲 · 台灣花磚</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Taiwan Tiles</a>
+  <div class="nav-links">
+    <a href="culture.html">文 化</a>
+    <a href="history.html">歷 史</a>
+    <a href="craft.html">工 藝</a>
+    <a href="collection.html">花 磚 圖 鑑</a>
+    <a href="quiz.html">花 磚 測 驗</a>
+    <a href="cards.html">性 格 卡 牌</a>
+    <a href="game.html" class="active">小 遊 戲</a>
+    <a href="wall.html">我 的 花 磚 牆</a>
+  </div>
+</nav>
+
+<main class="pg">
+<!-- MINI GAME -->
+<div class="section game-section" id="game">
+  <div class="section-inner">
+    <div class="sec-eye">M I N I &nbsp; G A M E &nbsp;·&nbsp; 小 遊 戲</div>
+    <h2 class="sec-title">花磚翻翻樂</h2>
+    <p class="sec-desc">翻開兩張卡牌，找到一模一樣的花磚就配對成功。從 6 款開始，一關一關慢慢增加，最後挑戰全部 26 款，順便把每塊花磚的樣子與花語記起來。</p>
+    <div class="mg-levels" id="mg-levels"></div>
+    <div class="mg-stats">
+      <span>步 數<b id="mg-moves">0</b></span>
+      <span>時 間<b id="mg-time">0:00</b></span>
+      <span>配 對<b id="mg-pairs">0/0</b></span>
+      <span>最 佳<b id="mg-best">—</b></span>
+    </div>
+    <div class="mg-msg" id="mg-msg">點任一張卡牌開始</div>
+    <div class="mg-board" id="mg-board"></div>
+    <div class="mg-win" id="mg-win">
+      <h3>配 對 完 成 ❀</h3>
+      <p id="mg-win-text"></p>
+      <button id="mg-next" onclick="mgNext()">挑戰下一關 →</button>
+      <button class="alt" onclick="mgStart(mgLv)">再玩一次</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="footer-logo">台灣花磚 · Taiwan Tile</div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLBOutside(event)">
+  <div class="lb-card" id="lb-content">
+    <button class="lb-close" onclick="closeLightbox()">✕ 關 閉</button>
+    <div class="lb-tile" id="lb-tile"></div>
+    <div class="lb-name" id="lb-name"></div>
+    <div class="lb-latin" id="lb-latin"></div>
+    <div class="lb-fl" id="lb-fl"></div>
+    <div class="lb-emo-box"><div class="lb-emo-lbl">情 緒 傾 向</div><div class="lb-emo-body" id="lb-emo"></div><div class="lb-colors" id="lb-colors"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">象 徵 意 義</div><div class="lb-sbody" id="lb-sym"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">花 磚 歷 史 典 故</div><div class="lb-sbody" id="lb-hist"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">與 你 相 配 的 花 磚</div><div class="lb-compat" id="lb-compat"></div></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
