@@ -1586,13 +1586,24 @@ var _origTileNew = tileNew;
 tileNew = function(key, size) {
   size = size || 130;
   if (TILE_IMGS[key]) {
+    // 小方框(≤140px)用 360px 小圖、大方框用 800px 中圖；找不到時退回原圖，再退回 SVG
+    var dir = size <= 140 ? 'tiles/s/' : 'tiles/';
     return '<div style="width:'+size+'px;height:'+size+'px;display:inline-block;overflow:hidden;box-shadow:0 2px 12px rgba(44,30,15,0.15);">'
-      +'<img src="'+TILE_IMGS[key]+'" alt="'+key+'" style="width:100%;height:100%;object-fit:cover;display:block;" '
-      +'onerror="this.parentNode.outerHTML=_origTileNew(\''+key+'\','+size+')"/>'
+      +'<img src="'+encodeURI(dir+TILE_IMGS[key])+'" alt="'+key+'" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" '
+      +'onerror="_tileImgFail(this,\''+key+'\','+size+')"/>'
       +'</div>';
   }
   return _origTileNew(key, size);
 };
+
+function _tileImgFail(img, key, size) {
+  if (!img.getAttribute('data-orig')) {            // 第一次失敗：改用資料夾外的原圖
+    img.setAttribute('data-orig', '1');
+    img.src = encodeURI(TILE_IMGS[key]);
+  } else {                                          // 還是失敗：退回 SVG 花磚
+    img.parentNode.outerHTML = _origTileNew(key, size);
+  }
+}
 
 // ── legacy wrapper
 function tile(key, size) {
@@ -2753,8 +2764,10 @@ function downloadCard() {
   // 若有 PNG 圖，fetch 後轉 base64 內嵌；否則直接用 SVG 花磚
   var pngFile = TILE_IMGS[f.cfgKey];
   if (pngFile) {
-    fetch(pngFile)
-      .then(function(r){ return r.blob(); })
+    fetch(encodeURI('tiles/' + pngFile))
+      .then(function(r){ if (!r.ok) throw new Error('no tiles'); return r.blob(); })
+      .catch(function(){ return fetch(encodeURI(pngFile)).then(function(r){ return r.blob(); }); })
+      .then(function(blob){ return blob; })
       .then(function(blob){
         var reader = new FileReader();
         reader.onload = function(e){ buildAndDownload(e.target.result); };
