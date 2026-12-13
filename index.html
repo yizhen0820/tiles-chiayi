@@ -405,8 +405,8 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
 .mg-stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;font-size:12px;letter-spacing:2px;color:var(--ink2);margin-bottom:8px;}
 .mg-stats b{font-size:18px;color:var(--rose);letter-spacing:1px;margin-left:6px;}
 .mg-msg{min-height:26px;text-align:center;font-size:13px;letter-spacing:2px;color:var(--rose);margin-bottom:14px;}
-.mg-board{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:10px;max-width:var(--bw,640px);margin:0 auto;}
-.mg-card{aspect-ratio:1;perspective:600px;cursor:pointer;min-width:0;}
+.mg-board{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:var(--bw,640px);margin:0 auto;}
+.mg-card{aspect-ratio:1;perspective:600px;cursor:pointer;min-width:0;width:calc((100% - 10px*(var(--cols,4) - 1)) / var(--cols,4));}
 .mg-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.4,.2,.2,1);}
 .mg-card.open .mg-in,.mg-card.done .mg-in{transform:rotateY(180deg);}
 .mg-back,.mg-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;}
@@ -422,7 +422,7 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
 .mg-win p{font-size:13px;line-height:2;color:var(--ink2);margin-bottom:16px;}
 .mg-win button{font-family:'Noto Serif TC',serif;font-size:12px;letter-spacing:4px;padding:12px 22px;margin:4px;background:var(--rose);color:#FAF8F5;border:none;cursor:pointer;}
 .mg-win button.alt{background:transparent;color:var(--rose);border:1px solid var(--rose);}
-@media(max-width:560px){.mg-board{gap:6px;}.mg-lv{padding:8px 12px;font-size:11px;letter-spacing:2px;}}
+@media(max-width:560px){.mg-board{gap:6px;}.mg-card{width:calc((100% - 6px*(var(--cols,4) - 1)) / var(--cols,4));}.mg-lv{padding:8px 12px;font-size:11px;letter-spacing:2px;}}
 </style>
 </head>
 <body>
@@ -893,8 +893,38 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
     <!-- Big5 Panel -->
     <div class="big5-grid-v fade-in" id="big5-grid-v"></div>
 
-    <div class="divider"><div class="div-line"></div><span class="div-sym">❀</span><div class="div-line"></div></div>
+  </div>
+</div>
 
+
+<!-- MINI GAME -->
+<div class="section game-section" id="game">
+  <div class="section-inner">
+    <div class="sec-eye">M I N I &nbsp; G A M E &nbsp;·&nbsp; 小 遊 戲</div>
+    <h2 class="sec-title">花磚翻翻樂</h2>
+    <p class="sec-desc">翻開兩張卡牌，找到一模一樣的花磚就配對成功。從 6 款開始，一關一關慢慢增加，最後挑戰全部 26 款，順便把每塊花磚的樣子與花語記起來。</p>
+    <div class="mg-levels" id="mg-levels"></div>
+    <div class="mg-stats">
+      <span>步 數<b id="mg-moves">0</b></span>
+      <span>時 間<b id="mg-time">0:00</b></span>
+      <span>配 對<b id="mg-pairs">0/0</b></span>
+      <span>最 佳<b id="mg-best">—</b></span>
+    </div>
+    <div class="mg-msg" id="mg-msg">點任一張卡牌開始</div>
+    <div class="mg-board" id="mg-board"></div>
+    <div class="mg-win" id="mg-win">
+      <h3>配 對 完 成 ❀</h3>
+      <p id="mg-win-text"></p>
+      <button id="mg-next" onclick="mgNext()">挑戰下一關 →</button>
+      <button class="alt" onclick="mgStart(mgLv)">再玩一次</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- 領取卡牌（最後一區） -->
+<div class="section card-section" id="claim">
+  <div class="section-inner">
     <!-- 領取卡牌：QR code 導向卡牌頁 -->
     <div class="qr-area fade-in">
       <div class="qr-info">
@@ -923,32 +953,6 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
     </div>
   </div>
 </div>
-
-
-<!-- MINI GAME -->
-<div class="section game-section" id="game">
-  <div class="section-inner">
-    <div class="sec-eye">M I N I &nbsp; G A M E &nbsp;·&nbsp; 小 遊 戲</div>
-    <h2 class="sec-title">花磚翻翻樂</h2>
-    <p class="sec-desc">翻開兩張卡牌，找到一模一樣的花磚就配對成功。從 6 款開始，一路挑戰到全部 26 款，順便把每塊花磚的樣子與花語記起來。</p>
-    <div class="mg-levels" id="mg-levels"></div>
-    <div class="mg-stats">
-      <span>步 數<b id="mg-moves">0</b></span>
-      <span>時 間<b id="mg-time">0:00</b></span>
-      <span>配 對<b id="mg-pairs">0/0</b></span>
-      <span>最 佳<b id="mg-best">—</b></span>
-    </div>
-    <div class="mg-msg" id="mg-msg">點任一張卡牌開始</div>
-    <div class="mg-board" id="mg-board"></div>
-    <div class="mg-win" id="mg-win">
-      <h3>配 對 完 成 ❀</h3>
-      <p id="mg-win-text"></p>
-      <button id="mg-next" onclick="mgNext()">挑戰下一關 →</button>
-      <button class="alt" onclick="mgStart(mgLv)">再玩一次</button>
-    </div>
-  </div>
-</div>
-
 
 <footer>
   <div class="footer-logo">台灣花磚 · Taiwan Tile</div>
@@ -2974,8 +2978,10 @@ function buildCardGallery() {
 // ══════════════════════════════════════════
 var MG_LEVELS = [
   {n:6,  name:'入 門', cols:[4,4]},
-  {n:13, name:'進 階', cols:[6,5]},
-  {n:18, name:'高 手', cols:[6,6]},
+  {n:9,  name:'初 級', cols:[6,5]},
+  {n:12, name:'進 階', cols:[6,5]},
+  {n:16, name:'中 級', cols:[8,6]},
+  {n:20, name:'高 手', cols:[8,6]},
   {n:26, name:'大 師', cols:[8,6]}
 ];
 var mgLv = 0, mgOpen = [], mgLock = false, mgMoves = 0, mgDone = 0, mgTimer = null, mgT0 = 0, mgStarted = false;
