@@ -394,6 +394,35 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
   .opts-grid{grid-template-columns:1fr;}
   .section{padding:60px 16px;}
   .qcard{padding:32px 20px;}}
+
+/* ── 小遊戲：花磚配對 ── */
+.game-section{background:var(--warm-white);}
+.mg-levels{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 22px;}
+.mg-lv{font-family:'Noto Serif TC',serif;font-size:12px;letter-spacing:3px;padding:10px 18px;background:transparent;color:var(--ink2);border:1px solid var(--rule);cursor:pointer;transition:all .2s;}
+.mg-lv small{display:block;font-size:10px;letter-spacing:1px;opacity:.6;margin-top:3px;}
+.mg-lv:hover{border-color:var(--rose);color:var(--rose);}
+.mg-lv.on{background:var(--rose);color:#FAF8F5;border-color:var(--rose);}
+.mg-stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;font-size:12px;letter-spacing:2px;color:var(--ink2);margin-bottom:8px;}
+.mg-stats b{font-size:18px;color:var(--rose);letter-spacing:1px;margin-left:6px;}
+.mg-msg{min-height:26px;text-align:center;font-size:13px;letter-spacing:2px;color:var(--rose);margin-bottom:14px;}
+.mg-board{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:10px;max-width:var(--bw,640px);margin:0 auto;}
+.mg-card{aspect-ratio:1;perspective:600px;cursor:pointer;min-width:0;}
+.mg-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.4,.2,.2,1);}
+.mg-card.open .mg-in,.mg-card.done .mg-in{transform:rotateY(180deg);}
+.mg-back,.mg-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;}
+.mg-back{background:var(--rose);display:flex;align-items:center;justify-content:center;color:rgba(250,248,245,.75);font-size:clamp(14px,3.2vw,26px);border:3px solid var(--rose-pale);box-shadow:inset 0 0 0 2px rgba(250,248,245,.25);}
+.mg-face{transform:rotateY(180deg);background:#fff;box-shadow:0 2px 10px rgba(44,30,15,.15);}
+.mg-face > div{width:100%!important;height:100%!important;display:block!important;box-shadow:none!important;}
+.mg-face svg{width:100%;height:100%;}
+.mg-card.done .mg-face{box-shadow:0 0 0 3px var(--rose),0 4px 14px rgba(160,90,110,.35);}
+.mg-card.done{cursor:default;}
+.mg-win{display:none;max-width:520px;margin:26px auto 0;padding:26px 22px;text-align:center;background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--rose);}
+.mg-win.show{display:block;animation:fadeUp .5s both;}
+.mg-win h3{font-size:18px;letter-spacing:5px;color:var(--ink);margin-bottom:10px;}
+.mg-win p{font-size:13px;line-height:2;color:var(--ink2);margin-bottom:16px;}
+.mg-win button{font-family:'Noto Serif TC',serif;font-size:12px;letter-spacing:4px;padding:12px 22px;margin:4px;background:var(--rose);color:#FAF8F5;border:none;cursor:pointer;}
+.mg-win button.alt{background:transparent;color:var(--rose);border:1px solid var(--rose);}
+@media(max-width:560px){.mg-board{gap:6px;}.mg-lv{padding:8px 12px;font-size:11px;letter-spacing:2px;}}
 </style>
 </head>
 <body>
@@ -407,6 +436,7 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
     <a href="#collection">花 磚 圖 鑑</a>
     <a href="#quiz">花 磚 測 驗</a>
     <a href="#cards">性 格 卡 牌</a>
+    <a href="#game">小 遊 戲</a>
     <a href="javascript:void(0)" onclick="document.getElementById('quiz').scrollIntoView();showWallOnly()">我 的 花 磚 牆</a>
   </div>
 </nav>
@@ -890,6 +920,31 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
         <div class="qr-sublabel">SCAN TO GET YOUR TILE CARD</div>
         <a class="qr-link" href="cards.html">或 直 接 前 往 卡 牌 頁 →</a>
       </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- MINI GAME -->
+<div class="section game-section" id="game">
+  <div class="section-inner">
+    <div class="sec-eye">M I N I &nbsp; G A M E &nbsp;·&nbsp; 小 遊 戲</div>
+    <h2 class="sec-title">花磚翻翻樂</h2>
+    <p class="sec-desc">翻開兩張卡牌，找到一模一樣的花磚就配對成功。從 6 款開始，一路挑戰到全部 26 款，順便把每塊花磚的樣子與花語記起來。</p>
+    <div class="mg-levels" id="mg-levels"></div>
+    <div class="mg-stats">
+      <span>步 數<b id="mg-moves">0</b></span>
+      <span>時 間<b id="mg-time">0:00</b></span>
+      <span>配 對<b id="mg-pairs">0/0</b></span>
+      <span>最 佳<b id="mg-best">—</b></span>
+    </div>
+    <div class="mg-msg" id="mg-msg">點任一張卡牌開始</div>
+    <div class="mg-board" id="mg-board"></div>
+    <div class="mg-win" id="mg-win">
+      <h3>配 對 完 成 ❀</h3>
+      <p id="mg-win-text"></p>
+      <button id="mg-next" onclick="mgNext()">挑戰下一關 →</button>
+      <button class="alt" onclick="mgStart(mgLv)">再玩一次</button>
     </div>
   </div>
 </div>
@@ -2913,6 +2968,95 @@ function buildCardGallery() {
   } else { renderAll(); }
 }
 
+
+// ══════════════════════════════════════════
+// 小遊戲：花磚配對
+// ══════════════════════════════════════════
+var MG_LEVELS = [
+  {n:6,  name:'入 門', cols:[4,4]},
+  {n:13, name:'進 階', cols:[6,5]},
+  {n:18, name:'高 手', cols:[6,6]},
+  {n:26, name:'大 師', cols:[8,6]}
+];
+var mgLv = 0, mgOpen = [], mgLock = false, mgMoves = 0, mgDone = 0, mgTimer = null, mgT0 = 0, mgStarted = false;
+function mgFmt(t){ return Math.floor(t/60)+':'+('0'+(t%60)).slice(-2); }
+function mgBestGet(i){ try{ return parseInt(localStorage.getItem('mg_best_'+i)||'0',10)||0; }catch(e){ return 0; } }
+function mgBestSet(i,v){ try{ localStorage.setItem('mg_best_'+i,String(v)); }catch(e){} }
+function mgBuildLevels(){
+  var box = document.getElementById('mg-levels'); if(!box) return;
+  box.innerHTML = MG_LEVELS.map(function(l,i){
+    return '<button class="mg-lv" id="mg-lv-'+i+'" onclick="mgStart('+i+')">'+l.name+'<small>'+l.n+' 對 · '+(l.n*2)+' 張</small></button>';
+  }).join('');
+  mgStart(0);
+}
+function mgStart(i){
+  mgLv = i; var L = MG_LEVELS[i];
+  clearInterval(mgTimer); mgStarted = false; mgOpen = []; mgLock = false; mgMoves = 0; mgDone = 0;
+  MG_LEVELS.forEach(function(_,k){ var b=document.getElementById('mg-lv-'+k); if(b) b.classList.toggle('on',k===i); });
+  var keys = Object.keys(FD).sort(function(){return Math.random()-0.5;}).slice(0,L.n);
+  var deck = keys.concat(keys).sort(function(){return Math.random()-0.5;});
+  var board = document.getElementById('mg-board');
+  var mobile = window.innerWidth < 560;
+  board.style.setProperty('--cols', L.cols[mobile?1:0]);
+  board.style.setProperty('--bw', (L.cols[0]*118)+'px');
+  board.innerHTML = '';
+  deck.forEach(function(k){
+    var d = document.createElement('div'); d.className = 'mg-card'; d.setAttribute('data-k',k);
+    d.innerHTML = '<div class="mg-in"><div class="mg-back">❀</div><div class="mg-face">'+tileNew(FD[k].cfgKey,120)+'</div></div>';
+    d.onclick = function(){ mgFlip(d); };
+    board.appendChild(d);
+  });
+  document.getElementById('mg-win').classList.remove('show');
+  document.getElementById('mg-msg').textContent = '點任一張卡牌開始';
+  mgUpdate();
+}
+function mgUpdate(){
+  var L = MG_LEVELS[mgLv], b = mgBestGet(mgLv);
+  document.getElementById('mg-moves').textContent = mgMoves;
+  document.getElementById('mg-pairs').textContent = mgDone+'/'+L.n;
+  document.getElementById('mg-best').textContent = b ? b+' 步' : '—';
+  if (!mgStarted) document.getElementById('mg-time').textContent = '0:00';
+}
+function mgFlip(c){
+  if (mgLock || c.classList.contains('open') || c.classList.contains('done')) return;
+  if (!mgStarted) {
+    mgStarted = true; mgT0 = Date.now();
+    mgTimer = setInterval(function(){ document.getElementById('mg-time').textContent = mgFmt(Math.floor((Date.now()-mgT0)/1000)); }, 500);
+  }
+  c.classList.add('open'); mgOpen.push(c);
+  if (mgOpen.length < 2) return;
+  mgMoves++; mgLock = true;
+  var a = mgOpen[0], b = mgOpen[1], k = a.getAttribute('data-k');
+  if (k === b.getAttribute('data-k')) {
+    setTimeout(function(){
+      a.classList.add('done'); b.classList.add('done'); a.classList.remove('open'); b.classList.remove('open');
+      mgOpen = []; mgLock = false; mgDone++;
+      document.getElementById('mg-msg').textContent = '配對成功：' + FD[k].name + ' · ' + FD[k].花語[0];
+      mgUpdate();
+      if (mgDone === MG_LEVELS[mgLv].n) mgWin();
+    }, 450);
+  } else {
+    document.getElementById('mg-msg').textContent = '不一樣，再試試看';
+    setTimeout(function(){
+      a.classList.remove('open'); b.classList.remove('open'); mgOpen = []; mgLock = false;
+    }, 850);
+    mgUpdate();
+  }
+}
+function mgWin(){
+  clearInterval(mgTimer);
+  var sec = Math.floor((Date.now()-mgT0)/1000), best = mgBestGet(mgLv), L = MG_LEVELS[mgLv];
+  var txt = '「' + L.name.replace(/ /g,'') + '」關卡完成！共 ' + mgMoves + ' 步、' + mgFmt(sec) + '。';
+  if (!best || mgMoves < best) { mgBestSet(mgLv, mgMoves); txt += '<br>刷新個人最佳紀錄 ✦'; }
+  document.getElementById('mg-win-text').innerHTML = txt;
+  document.getElementById('mg-next').style.display = mgLv < MG_LEVELS.length-1 ? '' : 'none';
+  document.getElementById('mg-win').classList.add('show');
+  document.getElementById('mg-msg').textContent = '';
+  mgUpdate();
+}
+function mgNext(){ if (mgLv < MG_LEVELS.length-1) mgStart(mgLv+1); }
+
+mgBuildLevels();
 buildCollection();
 buildB5();
 buildHero();
