@@ -221,6 +221,15 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
 .qr-svg-wrap{position:relative;z-index:1;}
 .qr-label{font-size:10px;letter-spacing:4px;color:var(--rose);margin-top:18px;opacity:0.7;}
 .qr-sublabel{font-size:10px;color:var(--ink2);opacity:0.45;margin-top:4px;}
+.card-gallery .qr-info{max-width:680px;margin:0 auto 8px;}
+.cg-title{font-size:11px;letter-spacing:6px;color:var(--rose);text-align:center;margin:30px 0 4px;opacity:0.8;}
+.cg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px;margin-top:22px;}
+.cg-item{text-align:center;min-width:0;}
+.cg-thumb{aspect-ratio:63/88;background:var(--warm-white);border:1px solid var(--rule);box-shadow:0 3px 14px rgba(44,30,15,0.10);overflow:hidden;display:flex;}
+.cg-thumb canvas{width:100%;height:100%;display:block;}
+.cg-name{font-size:13px;font-weight:700;letter-spacing:3px;color:var(--ink);margin:10px 0 6px;}
+.cg-btn{width:100%;padding:8px 0;font-family:'Noto Serif TC',serif;font-size:11px;letter-spacing:2px;background:transparent;color:var(--rose);border:1px solid var(--rose);cursor:pointer;transition:background .2s,color .2s;}
+.cg-btn:hover{background:var(--rose);color:#FAF8F5;}
 /* ── INTERVIEW SECTION ── */
 .interview-section{background:linear-gradient(to bottom,var(--cream),#E4DDD4);}
 .iplace{border:1.5px dashed rgba(158,107,122,0.28);padding:56px 36px;text-align:center;position:relative;background:rgba(255,255,255,0.3);}
@@ -792,8 +801,7 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
 
           <button class="ttb-wall-btn" onclick="goToWall()">❀ &nbsp; 把 今 天 加 入 我 的 花 磚 牆</button>
           <button class="retry-btn" onclick="restartQuiz()">↺ &nbsp; 再 測 一 次</button>
-          <button class="dl-card-btn" onclick="downloadCard('png')">↓ &nbsp; 下 載 花 磚 卡 牌 （ 圖 片 PNG ）</button>
-          <button class="dl-card-btn" onclick="downloadCard('pdf')" style="background:transparent;color:var(--rose);border:1px solid var(--rose);">↓ &nbsp; 下 載 列 印 檔 （ PDF · 63×88mm ）</button>
+          <button class="dl-card-btn" onclick="downloadCard()">↓ &nbsp; 下 載 我 的 花 磚 卡 牌</button>
         </div>
       </div>
 
@@ -837,14 +845,14 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
         <div class="cfs-num">02</div>
         <div class="cfs-tile" id="cfs-tile-2"></div>
         <div class="cfs-title">生成你的花磚</div>
-        <div class="cfs-body">系統比對你最強的人格維度，從十八款花磚（含花卉、動物、組合磚）中找出最相近的那一塊。</div>
+        <div class="cfs-body">系統比對你最強的人格維度，從二十六款花磚（含花卉、動物、組合磚）中找出最相近的那一塊。</div>
       </div>
       <div class="cfs-arrow">→</div>
       <div class="card-flow-step">
         <div class="cfs-num">03</div>
         <div class="cfs-tile" id="cfs-tile-3"></div>
         <div class="cfs-title">領 取 卡 牌</div>
-        <div class="cfs-body">掃描 QR Code 完成測驗，系統即生成你的專屬花磚卡牌，可直接下載電子版收藏。</div>
+        <div class="cfs-body">完成測驗後，系統即生成你的專屬花磚卡牌，可直接下載電子版收藏；卡牌上的 QR Code 也能帶朋友一起來測驗。</div>
       </div>
     </div>
 
@@ -855,31 +863,19 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
 
     <div class="divider"><div class="div-line"></div><span class="div-sym">❀</span><div class="div-line"></div></div>
 
-    <!-- QR Area -->
-    <div class="qr-area fade-in">
+    <!-- 26 張卡牌一覽 -->
+    <div class="card-gallery fade-in">
       <div class="qr-info">
-        <h3>掃 碼 領 取 花 磚 卡 牌</h3>
-        <p>每張卡牌尺寸為 63×88mm（標準橋牌大小），以仿磚紙質印刷，正面為你專屬的花磚圖案，背面為性格解析、情緒模式與花語全文。</p>
+        <h3>領 取 你 的 花 磚 卡 牌</h3>
+        <p>每張卡牌尺寸為 63×88mm（標準橋牌大小），內容包含花磚圖案、花語、底色與今日釉色、今日 SEL 任務、花磚歷史典故與相配的花磚。完成測驗後可下載專屬於你的那一張，也可以在下方挑選任何一款收藏。</p>
         <ul class="qr-steps">
-          <li>掃描右側 QR Code，進入花磚心理測驗</li>
           <li>完成十道大五人格問題</li>
           <li>看見屬於你的專屬花磚出現在螢幕上</li>
           <li>下載電子版卡牌，或列印後隨身攜帶</li>
         </ul>
-        <div style="margin-top:22px;padding:18px 20px;background:rgba(112,144,168,0.07);border-left:3px solid var(--blue-light);">
-          <div style="font-size:10px;letter-spacing:3px;color:var(--blue);margin-bottom:8px;opacity:0.85;">卡 牌 規 格</div>
-          <div style="font-size:12.5px;line-height:2;color:var(--ink2);">
-            尺寸：63 × 88 mm（標準橋牌）<br>
-            材質：仿磚紋特種紙，霧面護貝<br>
-            印刷：雙面彩色，正面含花磚圖案
-          </div>
-        </div>
       </div>
-      <div class="qr-box">
-        <div class="qr-svg-wrap" id="qr-container-v"></div>
-        <div class="qr-label">掃 碼 領 取 花 磚 卡 牌</div>
-        <div class="qr-sublabel">SCAN TO GET YOUR TILE CARD</div>
-      </div>
+      <div class="cg-title">26 款 花 磚 卡 牌</div>
+      <div class="cg-grid" id="cg-grid"></div>
     </div>
   </div>
 </div>
@@ -887,7 +883,6 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
 
 <footer>
   <div class="footer-logo">台灣花磚 · Taiwan Tile</div>
-  <div class="footer-body">本頁面為台灣花磚文化推廣示範網頁<br>花磚圖案版權屬各原典藏單位所有<br>Taiwan Encaustic Tile Cultural Heritage</div>
 </footer>
 
 <div class="lightbox" id="lightbox" onclick="closeLBOutside(event)">
@@ -2023,13 +2018,6 @@ function scrollToQuiz() {
     var el = (scr && (scr.querySelector('.qcard') || scr)) || document.getElementById('quiz');
     if (!el) return;
     window.scrollTo({top: _absTop(el) - 76, behavior: 'smooth'});
-    // 圖片載入或版面變動後再校正一次，確保停在方框上緣
-    [700, 1500].forEach(function(ms){
-      setTimeout(function(){
-        var d = _absTop(el) - 76 - window.pageYOffset;
-        if (Math.abs(d) > 8) window.scrollTo({top: _absTop(el) - 76, behavior: 'smooth'});
-      }, ms);
-    });
   }, 120);
 }
 
@@ -2616,15 +2604,6 @@ function buildBig5Cards() {
 // ══════════════════════════════════════════
 // QR CODE BUILDER
 // ══════════════════════════════════════════
-function buildQRv() {
-  var container = document.getElementById('qr-container-v');
-  if (!container) return;
-  var n = QR_ROWS.length, cell = 5, q = 4, size = (n + 2 * q) * cell, rects = '';
-  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
-    if (QR_ROWS[r][c] === '1') rects += '<rect x="'+((q+c)*cell)+'" y="'+((q+r)*cell)+'" width="'+cell+'" height="'+cell+'" fill="#1C1C1C"/>';
-  }
-  container.innerHTML = '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="'+size+'" height="'+size+'" fill="#FFFFFF"/>'+rects+'</svg>';
-}
 
 // ══════════════════════════════════════════
 // HERO BACKGROUND
@@ -2687,11 +2666,11 @@ function _hexA(hex, a) {
   hex = hex.replace('#', '');
   return 'rgba(' + parseInt(hex.slice(0,2),16) + ',' + parseInt(hex.slice(2,4),16) + ',' + parseInt(hex.slice(4,6),16) + ',' + a + ')';
 }
-function _loadTileImg(key) {
+function _loadTileImg(key, small) {
   return new Promise(function(resolve) {
     var file = TILE_IMGS[key];
     if (!file) { resolve(null); return; }
-    var urls = [encodeURI('tiles/' + file), encodeURI(file)], i = 0;
+    var urls = [encodeURI((small ? 'tiles/s/' : 'tiles/') + file), encodeURI('tiles/' + file), encodeURI(file)], i = 0;
     (function tryNext() {
       if (i >= urls.length) { resolve(null); return; }
       var img = new Image();
@@ -2702,8 +2681,8 @@ function _loadTileImg(key) {
   });
 }
 
-function _drawCard(f, cfg, topDim, colorObj, taskData, tileImg, compat) {
-  var W = 630, H = 880, S = 2;
+function _drawCard(f, cfg, topDim, colorObj, taskData, tileImg, compat, scale) {
+  var W = 630, H = 880, S = scale || 2;
   var cv = document.createElement('canvas');
   cv.width = W * S; cv.height = H * S;
   var ctx = cv.getContext('2d');
@@ -2816,30 +2795,6 @@ function _drawCard(f, cfg, topDim, colorObj, taskData, tileImg, compat) {
   return cv;
 }
 
-// 把 JPEG 包成單頁 PDF（不需要任何外部套件）
-function _jpegToPdf(jpegBytes, wPx, hPx, wMm, hMm) {
-  var wPt = wMm / 25.4 * 72, hPt = hMm / 25.4 * 72;
-  var enc = new TextEncoder(), chunks = [], offsets = [], len = 0;
-  function add(x) { var b = (typeof x === 'string') ? enc.encode(x) : x; chunks.push(b); len += b.length; }
-  add('%PDF-1.4\n');
-  function obj(n, body) { offsets[n] = len; add(n + ' 0 obj\n'); add(body); add('\nendobj\n'); }
-  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
-  obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
-  obj(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + wPt.toFixed(2) + ' ' + hPt.toFixed(2) + '] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
-  offsets[4] = len;
-  add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + wPx + ' /Height ' + hPx + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpegBytes.length + ' >>\nstream\n');
-  add(jpegBytes); add('\nendstream\nendobj\n');
-  var content = 'q ' + wPt.toFixed(2) + ' 0 0 ' + hPt.toFixed(2) + ' 0 0 cm /Im0 Do Q';
-  obj(5, '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
-  var xref = len;
-  var xr = 'xref\n0 6\n0000000000 65535 f \n';
-  for (var i = 1; i <= 5; i++) xr += ('0000000000' + offsets[i]).slice(-10) + ' 00000 n \n';
-  add(xr + 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF');
-  var out = new Uint8Array(len), pos = 0;
-  chunks.forEach(function(c) { out.set(c, pos); pos += c.length; });
-  return new Blob([out], {type: 'application/pdf'});
-}
-
 function _saveBlob(blob, name) {
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
@@ -2848,41 +2803,95 @@ function _saveBlob(blob, name) {
   setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
 }
 
-function downloadCard(kind) {
-  kind = kind || 'png';
-  if (!currentResult) { alert('請先完成測驗再下載卡牌！'); return; }
-  var f = FD[currentResult], cfg = TILE_CFG[f.cfgKey];
-  var topDim = currentTopDim || (f.big5_dim || 'O');
-  var colorObj = COLOR_OPTIONS.find(function(x){ return x.id === todayColorId; }) || COLOR_OPTIONS[4];
-  var mood = getColorMood(colorObj.id);
-  var taskData = (TASKS[topDim] || TASKS.O)[mood];
-  var fontsReady = (document.fonts && document.fonts.load)
+function _fontsReady() {
+  return (document.fonts && document.fonts.load)
     ? Promise.all([document.fonts.load('900 20px "Noto Serif TC"'), document.fonts.load('700 20px "Noto Serif TC"'), document.fonts.load('400 20px "Noto Serif TC"')]).catch(function(){})
     : Promise.resolve();
+}
+function _renderCard(f, cfg, topDim, colorObj, taskData, scale, small) {
   var compatKeys = (f.相配 || []).map(function(nm) {
     var hit = Object.keys(FD).filter(function(k) { return FD[k].name === nm; })[0];
     return {name: nm, key: hit};
   });
-  Promise.all([_loadTileImg(f.cfgKey), fontsReady, Promise.all(compatKeys.map(function(c) { return c.key ? _loadTileImg(FD[c.key].cfgKey) : Promise.resolve(null); }))]).then(function(res) {
+  return Promise.all([
+    _loadTileImg(f.cfgKey, small), _fontsReady(),
+    Promise.all(compatKeys.map(function(c) { return c.key ? _loadTileImg(FD[c.key].cfgKey, small) : Promise.resolve(null); }))
+  ]).then(function(res) {
     var compat = compatKeys.map(function(c, i) { return {name: c.name, img: res[2][i]}; });
-    var cv = _drawCard(f, cfg, topDim, colorObj, taskData, res[0], compat);
-    var baseName = '花磚卡牌_' + f.name;
-    if (kind === 'pdf') {
-      var b64 = cv.toDataURL('image/jpeg', 0.95).split(',')[1];
-      var bin = atob(b64), bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      _saveBlob(_jpegToPdf(bytes, cv.width, cv.height, 63, 88), baseName + '_63x88mm.pdf');
-    } else {
-      cv.toBlob(function(blob) { _saveBlob(blob, baseName + '.png'); }, 'image/png');
-    }
+    return _drawCard(f, cfg, topDim, colorObj, taskData, res[0], compat, scale);
   });
+}
+
+// 測驗結果頁：下載「我的」卡牌
+function downloadCard() {
+  if (!currentResult) { alert('請先完成測驗再下載卡牌！'); return; }
+  var f = FD[currentResult], cfg = TILE_CFG[f.cfgKey];
+  var topDim = currentTopDim || (f.big5_dim || 'O');
+  var colorObj = COLOR_OPTIONS.find(function(x){ return x.id === todayColorId; }) || COLOR_OPTIONS[4];
+  var taskData = (TASKS[topDim] || TASKS.O)[getColorMood(colorObj.id)];
+  _renderCard(f, cfg, topDim, colorObj, taskData, 2, false).then(function(cv) {
+    cv.toBlob(function(blob) { _saveBlob(blob, '花磚卡牌_' + f.name + '.png'); }, 'image/png');
+  });
+}
+
+// 圖鑑式卡牌：依「大五維度 × 顏色」格子，替每款花磚配出對應的底色、釉色與任務
+function _cardInfoForKey(key) {
+  var f = FD[key], dim = null, mood = null;
+  Object.keys(B5ColorFlowers).forEach(function(d) {
+    Object.keys(B5ColorFlowers[d]).forEach(function(m) { if (B5ColorFlowers[d][m] === key) { dim = d; mood = m; } });
+  });
+  Object.keys(B5ColorExtra).forEach(function(d) {
+    Object.keys(B5ColorExtra[d]).forEach(function(m) { if (B5ColorExtra[d][m].indexOf(key) >= 0) { dim = d; mood = m; } });
+  });
+  if (!dim) { dim = f.big5_dim || 'O'; mood = 'soft'; }
+  var cid = {warm: 'red', cool: 'green', deep: 'purple', soft: 'pink'}[mood];
+  var colorObj = COLOR_OPTIONS.find(function(x){ return x.id === cid; }) || COLOR_OPTIONS[4];
+  return {f: f, cfg: TILE_CFG[f.cfgKey], topDim: dim, colorObj: colorObj, taskData: (TASKS[dim] || TASKS.O)[mood]};
+}
+function downloadCardByKey(key) {
+  var i = _cardInfoForKey(key);
+  _renderCard(i.f, i.cfg, i.topDim, i.colorObj, i.taskData, 2, false).then(function(cv) {
+    cv.toBlob(function(blob) { _saveBlob(blob, '花磚卡牌_' + i.f.name + '.png'); }, 'image/png');
+  });
+}
+function buildCardGallery() {
+  var grid = document.getElementById('cg-grid');
+  if (!grid) return;
+  var keys = Object.keys(FD);
+  keys.forEach(function(k) {
+    var cell = document.createElement('div');
+    cell.className = 'cg-item';
+    cell.innerHTML = '<div class="cg-thumb" id="cg-thumb-' + k + '"></div>'
+      + '<div class="cg-name">' + FD[k].name + '</div>'
+      + '<button class="cg-btn" onclick="downloadCardByKey(\'' + k + '\')">↓ &nbsp; 下 載</button>';
+    grid.appendChild(cell);
+  });
+  var started = false;
+  function renderAll() {
+    if (started) return; started = true;
+    var chain = Promise.resolve();
+    keys.forEach(function(k) {
+      chain = chain.then(function() {
+        var i = _cardInfoForKey(k);
+        return _renderCard(i.f, i.cfg, i.topDim, i.colorObj, i.taskData, 0.7, true).then(function(cv) {
+          var box = document.getElementById('cg-thumb-' + k);
+          if (box) box.appendChild(cv);
+        });
+      }).catch(function(){});
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(es, ob) {
+      if (es.some(function(e) { return e.isIntersecting; })) { renderAll(); ob.disconnect(); }
+    }, {rootMargin: '300px'}).observe(grid);
+  } else { renderAll(); }
 }
 
 buildCollection();
 buildB5();
 buildHero();
 buildBig5Cards();
-buildQRv();
+buildCardGallery();
 
 // Card flow tile previews
 (function buildFlowTiles(){
