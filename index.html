@@ -222,8 +222,6 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
 .qr-label{font-size:10px;letter-spacing:4px;color:var(--rose);margin-top:18px;opacity:0.7;}
 .qr-sublabel{font-size:10px;color:var(--ink2);opacity:0.45;margin-top:4px;}
 .card-gallery .qr-info{max-width:680px;margin:0 auto 8px;}
-.qr-link{display:inline-block;position:relative;z-index:1;margin-top:16px;font-size:11px;letter-spacing:3px;color:var(--rose);text-decoration:none;border-bottom:1px solid var(--rose-pale);padding-bottom:2px;}
-.qr-link:hover{color:var(--rose-light);}
 .cg-title{font-size:11px;letter-spacing:6px;color:var(--rose);text-align:center;margin:30px 0 4px;opacity:0.8;}
 .cg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px;margin-top:22px;}
 .cg-item{text-align:center;min-width:0;}
@@ -865,31 +863,19 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
 
     <div class="divider"><div class="div-line"></div><span class="div-sym">❀</span><div class="div-line"></div></div>
 
-    <!-- 領取卡牌：QR code 導向卡牌頁 -->
-    <div class="qr-area fade-in">
+    <!-- 26 張卡牌一覽 -->
+    <div class="card-gallery fade-in">
       <div class="qr-info">
         <h3>領 取 你 的 花 磚 卡 牌</h3>
-        <p>每張卡牌尺寸為 63×88mm（標準橋牌大小），內容包含花磚圖案、花語、底色與今日釉色、今日 SEL 任務、花磚歷史典故與相配的花磚。</p>
+        <p>每張卡牌尺寸為 63×88mm（標準橋牌大小），內容包含花磚圖案、花語、底色與今日釉色、今日 SEL 任務、花磚歷史典故與相配的花磚。完成測驗後可下載專屬於你的那一張，也可以在下方挑選任何一款收藏。</p>
         <ul class="qr-steps">
-          <li>掃描右側 QR Code，進入花磚卡牌頁</li>
-          <li>從 26 款花磚中，挑選屬於你的那一張</li>
+          <li>完成十道大五人格問題</li>
+          <li>看見屬於你的專屬花磚出現在螢幕上</li>
           <li>下載電子版卡牌，或列印後隨身攜帶</li>
         </ul>
-        <div style="margin-top:22px;padding:18px 20px;background:rgba(112,144,168,0.07);border-left:3px solid var(--blue-light);">
-          <div style="font-size:10px;letter-spacing:3px;color:var(--blue);margin-bottom:8px;opacity:0.85;">卡 牌 規 格</div>
-          <div style="font-size:12.5px;line-height:2;color:var(--ink2);">
-            尺寸：63 × 88 mm（標準橋牌）<br>
-            材質：仿磚紋特種紙，霧面護貝<br>
-            印刷：單面彩色，含花磚圖案與性格資訊
-          </div>
-        </div>
       </div>
-      <div class="qr-box">
-        <div class="qr-svg-wrap" id="qr-container-v"></div>
-        <div class="qr-label">掃 碼 領 取 花 磚 卡 牌</div>
-        <div class="qr-sublabel">SCAN TO GET YOUR TILE CARD</div>
-        <a class="qr-link" href="cards.html">或 直 接 前 往 卡 牌 頁 →</a>
-      </div>
+      <div class="cg-title">26 款 花 磚 卡 牌</div>
+      <div class="cg-grid" id="cg-grid"></div>
     </div>
   </div>
 </div>
@@ -2817,18 +2803,6 @@ function _saveBlob(blob, name) {
   setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
 }
 
-// 主頁「領取卡牌」的 QR code：導向卡牌頁
-var CARDS_QR_ROWS = '111111101001110001000110001111111,100000101110111010110100001000001,101110101111011000110110001011101,101110100101001110111100001011101,101110101101100111101000001011101,100000100000001111000101001000001,111111101010101010101010101111111,000000000111111110110000100000000,100111111011101011000010110010111,010000001001111111110001000011110,101010101110110110000111101011111,110001000110110100111011110100110,110010101000010001011000101100001,111011000111111001100011000100100,010010110001001100111110001011000,011111001101000010100011110000101,101110101100010100011001111111000,111101010101011101011000011010101,000100111010110101111011110101101,001010001001100000000011101011111,011101110100100010100011100101001,110000001100001000010111000111000,100100110110101001001101000100111,101011000000000101001010010000100,111000101101101010011010111111001,000000001011000111101111100010110,111111101011101111010001101010100,100000101101110101101011100011111,101110101100000011000011111110000,101110101000010011111010110101111,101110100100000100111011010110011,100000100111111000111000010111111,111111101011000111101010100110000'.split(',');
-function buildCardsQR() {
-  var container = document.getElementById('qr-container-v');
-  if (!container) return;
-  var n = CARDS_QR_ROWS.length, cell = 5, q = 4, size = (n + 2 * q) * cell, rects = '';
-  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
-    if (CARDS_QR_ROWS[r][c] === '1') rects += '<rect x="'+((q+c)*cell)+'" y="'+((q+r)*cell)+'" width="'+cell+'" height="'+cell+'" fill="#1C1C1C"/>';
-  }
-  container.innerHTML = '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" style="max-width:100%;height:auto;"><rect width="'+size+'" height="'+size+'" fill="#FFFFFF"/>'+rects+'</svg>';
-}
-
 function _fontsReady() {
   return (document.fonts && document.fonts.load)
     ? Promise.all([document.fonts.load('900 20px "Noto Serif TC"'), document.fonts.load('700 20px "Noto Serif TC"'), document.fonts.load('400 20px "Noto Serif TC"')]).catch(function(){})
@@ -2917,7 +2891,7 @@ buildCollection();
 buildB5();
 buildHero();
 buildBig5Cards();
-buildCardsQR();
+buildCardGallery();
 
 // Card flow tile previews
 (function buildFlowTiles(){
