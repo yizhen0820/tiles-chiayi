@@ -1509,6 +1509,43 @@ var TILE_CFG = {
     ring1:'#A8C8B8', ring2:'#D0EDE4',
     p1:'#A0D0B0', p2:'#68A880', p3:'#3A7850',
     a1:'#D0B0E0', a2:'#7050A0'
+  },
+  // ── 新增六款
+  daisy: {
+    frameStyle:'quatrefoil', motif:'chrysanthemum',
+    bg:'#FBF8EC', frame:'#B0A070', inner:'#FFFDF4',
+    p1:'#FFFFFF', p2:'#F0E8D0', p3:'#F0C020',
+    ring1:'#B0A070', ring2:'#FFFDF4'
+  },
+  morningglory: {
+    frameStyle:'mandala', motif:'lotus',
+    bg:'#EEF0FA', frame:'#7888C0', inner:'#F4F6FD',
+    ring1:'#A8B4DC', ring2:'#D8DEF4',
+    p1:'#8098E0', p2:'#5870C0', p3:'#F0F0FF'
+  },
+  orangelily: {
+    frameStyle:'mandala', motif:'lotus',
+    bg:'#FDF3E8', frame:'#C08850', inner:'#FFF9F1',
+    ring1:'#D8B088', ring2:'#F8E0C8',
+    p1:'#F0A050', p2:'#D87028', p3:'#8A3A10'
+  },
+  peachblossom: {
+    frameStyle:'quatrefoil', motif:'plum',
+    bg:'#FEF1F0', frame:'#C88890', inner:'#FFF8F7',
+    p1:'#F4B0B8', p2:'#E08090', p3:'#B04860',
+    ring1:'#C88890', ring2:'#FFF8F7'
+  },
+  begonia: {
+    frameStyle:'quatrefoil', motif:'rose',
+    bg:'#FDEFF2', frame:'#C07088', inner:'#FFF6F8',
+    p1:'#E890A8', p2:'#C85878', p3:'#902848',
+    ring1:'#C07088', ring2:'#FFF6F8'
+  },
+  sakura: {
+    frameStyle:'quatrefoil', motif:'plum',
+    bg:'#FEF4F6', frame:'#C898A8', inner:'#FFFAFB',
+    p1:'#FAD0DA', p2:'#EEA0B8', p3:'#C86888',
+    ring1:'#C898A8', ring2:'#FFFAFB'
   }
 };
 
@@ -1524,7 +1561,24 @@ var TILE_IMGS = {
   narcissus: 'narcissus.png.PNG',
   chrysanthemum: 'chrysanthemum.png.PNG',
   fish:          'koi.png.PNG',
-  butterfly:     'Colorful Butterfly.png.PNG'
+  butterfly:     'Colorful Butterfly.png.PNG',
+  // ── 新版手繪花磚（原有圖鑑換圖）
+  jasmine:          'jasmine.png.PNG',
+  plum:             'plumblossom.png.PNG',
+  peony:            'peony.png.PNG',
+  crane:            'crane.png.PNG',
+  deer:             'sikadeer.png.PNG',
+  orchid_butterfly: 'orchidbutterfly.png.PNG',
+  rose_crane:       'rosecrane.png.PNG',
+  plum_butterfly:   'plumblossombutterfly.png.PNG',
+  lotus_fish:       'lotuskoi.png.PNG',
+  // ── 新增六款手繪花磚
+  daisy:         'daisy.png.PNG',
+  morningglory:  'morningglory.png.PNG',
+  orangelily:    'orangelily.png.PNG',
+  peachblossom:  'peachblossom.png.PNG',
+  begonia:       'begonia.png.PNG',
+  sakura:        'sakula.png.PNG'
 };
 
 // ── 所有 tileNew() 呼叫優先用PNG，失敗退回SVG
@@ -1712,7 +1766,56 @@ var FD = {
     典故:'蘭蝶組合在台灣花磚中最為稀有，保存於台南總爺糖廠藝文區的舊廠長宿舍外牆，有一塊疑似此題材的花磚，至今仍在文史研究中。台灣花磚博物館稱之為「幽蝶磚」。',
     情緒:'你的情緒是「深藏不露又自由流動」的。人們看見你的沉靜，卻不知道你的內心有多豐富。等待真正懂你的人，你的世界才會完全打開。',
     幸運色:'翡翠與薰衣草',lc:['#68A880','#B090D0'],相配:['蘭花','彩蝶'],trait:'幽雅 · 自由 · 深藏的美',
-    big5_dim:'A',big5_body:'你同時擁有蘭花的君子之風與蝴蝶的自由精神，對美有極高的感受力，在人際中給予深度的陪伴與理解。'}
+    big5_dim:'A',big5_body:'你同時擁有蘭花的君子之風與蝴蝶的自由精神，對美有極高的感受力，在人際中給予深度的陪伴與理解。'},
+  // ── 新增六款花磚
+  daisy:{name:'雛菊',latin:'Bellis perennis',category:'flower',cfgKey:'daisy',
+    c:{bg:'#FFFDF2',inner_bg:'#FAF2D0',frame:'#A89848',frame_light:'#DCCB78',petal:'#FFFFFF',center:'#E8B410',accent:'#8A6A00',stroke:'#B09A40',leaf:'#4A7A30'},
+    花語:['純真','希望','藏在心底的愛','簡單的快樂'],
+    象徵:'雛菊的英文 daisy 源自 day\'s eye，意思是「白晝之眼」，因為它隨日出綻放、日落闔上。花瓣小而樸素，卻開得毫不費力，象徵不需要被刻意雕琢的天真與樂觀。',
+    典故:'「他愛我，他不愛我」是西方最經典的花瓣占卜，用的正是雛菊。雛菊的線條簡單、輪廓清楚，是花磚中很適合用來表現清新、輕盈氣質的題材，我們的雛菊磚以明黃花心搭配白色花瓣，延續花磚「以小見大」的精神。',
+    情緒:'你的情緒是「輕盈樂觀型」。你不太會把煩惱放太久，遇到小事能很快笑開，這份簡單的快樂讓你身邊的人覺得放鬆，也容易被信任。',
+    幸運色:'奶白與明黃',lc:['#FFFFFF','#E8B410'],相配:['向日葵','茉莉花'],trait:'純真 · 樂觀 · 輕盈',
+    big5_dim:'A',big5_body:'你坦率真誠，對人沒有太多防備，在關係中帶著單純的善意，讓人感到輕鬆自在，是團體裡最溫暖的存在。'},
+  morningglory:{name:'牽牛花',latin:'Ipomoea nil',category:'flower',cfgKey:'morningglory',
+    c:{bg:'#EEF0FC',inner_bg:'#D8DEF6',frame:'#4A5CA8',frame_light:'#8898D8',petal:'#8098E0',center:'#4058B8',accent:'#243480',stroke:'#4A5CA8',leaf:'#3A6A44'},
+    花語:['短暫而堅定','清晨的約定','牽繫','愛的羈絆'],
+    象徵:'牽牛花在清晨盛開、午後就闔上，花期短得像一個約定。它的藤蔓會順著任何支點向上纏繞，象徵一種在有限時間裡，仍然努力向上、緊緊牽住重要事物的生命態度。',
+    典故:'牽牛花在日本稱為「朝顏」，意思是「早晨的容顏」，在江戶時代曾經掀起栽培熱潮，花色與花形變化極多。它的喇叭形花冠與藤蔓曲線很適合圖案化，也是我們花磚圖鑑中少數以「一天」為時間尺度的花。',
+    情緒:'你的情緒是「清晨初醒型」。你對當下的感受很敏銳，尤其在安靜的時刻特別容易被觸動，你珍惜短暫的美好，也懂得把握眼前的片刻。',
+    幸運色:'晨藍與靛紫',lc:['#8098E0','#4058B8'],相配:['紫藤','水仙'],trait:'短暫 · 專注 · 向上牽繫',
+    big5_dim:'N',big5_body:'你對時間與情緒的流動特別敏感，容易被細小的變化觸動，也因此更懂得珍惜與把握當下，情感細膩而真摯。'},
+  orangelily:{name:'橘百合',latin:'Lilium lancifolium',category:'flower',cfgKey:'orangelily',
+    c:{bg:'#FFF4E8',inner_bg:'#FADFC0',frame:'#B8681C',frame_light:'#E8A060',petal:'#F4A04C',center:'#C85A10',accent:'#8A3A08',stroke:'#C06820',leaf:'#4A7A30'},
+    花語:['自信','熱烈的祝福','百年好合','驕傲而明亮'],
+    象徵:'橘百合（卷丹）的花瓣向後翻捲、帶著深色斑點，姿態大方而張揚。百合在華人文化中取「百合」的諧音，象徵夫妻和睦、百年好合，橘色則更添一份明亮、勇敢的生命力。',
+    典故:'百合自古是婚嫁與祝福場合常見的吉祥花卉，「百年好合」是最耳熟能詳的祝詞。橘百合以飽和的橘色與向外舒展的花瓣，在花磚的色彩系統裡特別醒目，是為整面花磚牆增添暖色焦點的重要角色。',
+    情緒:'你的情緒是「明亮自信型」。你不太掩飾自己的熱情與想法，也敢於站到舞台中央，你的存在本身就帶著能量，讓周圍的人想靠近。',
+    幸運色:'橘金與深褐',lc:['#F4A04C','#8A3A08'],相配:['牡丹','向日葵'],trait:'自信 · 明亮 · 熱烈祝福',
+    big5_dim:'E',big5_body:'你自信、表達力強，敢於展現自己，在人群中自然成為焦點，用熱情與行動感染身邊的人。'},
+  peachblossom:{name:'桃花',latin:'Prunus persica',category:'flower',cfgKey:'peachblossom',
+    c:{bg:'#FFF2F2',inner_bg:'#FADCDC',frame:'#B8606C',frame_light:'#E498A0',petal:'#F4B0B8',center:'#D86078',accent:'#8A2C40',stroke:'#C06070',leaf:'#4A7A38'},
+    花語:['春日人緣','溫柔靈動','美好際遇','桃之夭夭'],
+    象徵:'桃花開在早春，粉嫩而繁盛，象徵人際的緣分與生命的生機。《詩經》以「桃之夭夭，灼灼其華」形容新嫁娘的青春與喜悅，桃花也因此成為美好際遇的象徵。',
+    典故:'桃花在民間常與「桃花運」連在一起，代表良好的人緣與姻緣；而陶淵明筆下的「桃花源」，則讓桃花多了一層理想世界的意象。桃花枝條纖細、花形簡潔，很適合以花磚的框景方式呈現春天的氣息。',
+    情緒:'你的情緒是「柔軟親和型」。你容易與人拉近距離，情緒像春天一樣溫和流動，懂得用輕鬆的方式化解尷尬，也讓人願意向你敞開心。',
+    幸運色:'桃粉與嫩綠',lc:['#F4B0B8','#A8D098'],相配:['梅花','茉莉花'],trait:'人緣 · 溫柔 · 春日生機',
+    big5_dim:'A',big5_body:'你親切好相處，擅長營造輕鬆的氛圍，在人際中自然流露善意與包容，是讓人願意靠近的人。'},
+  begonia:{name:'海棠花',latin:'Malus spectabilis',category:'flower',cfgKey:'begonia',
+    c:{bg:'#FFF0F4',inner_bg:'#F8D8E2',frame:'#B04C6C',frame_light:'#DC88A4',petal:'#E890A8',center:'#C0486C',accent:'#802040',stroke:'#B85078',leaf:'#4A7A3A'},
+    花語:['溫和美好','淡淡的思念','惜時','含蓄的深情'],
+    象徵:'海棠色澤柔和、花朵成簇，不豔麗卻耐看，象徵含蓄而綿長的情感。古典詩詞中常以海棠寄託惜春與思念，例如李清照「知否，知否？應是綠肥紅瘦」，寫的正是海棠在雨後的樣子。',
+    典故:'傳說唐玄宗以「海棠春睡」形容楊貴妃酒後的慵懶之美，海棠從此與嬌柔、溫潤的意象相連。在傳統「玉堂富貴」的吉祥圖案裡，海棠與玉蘭、牡丹並列，取「堂」與「棠」的諧音，寓意家宅興旺。',
+    情緒:'你的情緒是「含蓄深情型」。你不輕易說出口，卻把在乎都放在細節裡；你對時間與季節的流轉特別有感，常在安靜時回想那些溫柔的片刻。',
+    幸運色:'海棠紅與淺粉',lc:['#E890A8','#F8D8E2'],相配:['玫瑰','紫藤'],trait:'含蓄 · 深情 · 惜時',
+    big5_dim:'N',big5_body:'你情感細膩、重視回憶與細節，對關係懷抱深厚的在乎，雖然不常直接表達，卻用行動默默守護著重要的人。'},
+  sakura:{name:'櫻花',latin:'Prunus campanulata',category:'flower',cfgKey:'sakura',
+    c:{bg:'#FFF3F6',inner_bg:'#FADCE6',frame:'#B8607E',frame_light:'#E898B4',petal:'#FAD0DA',center:'#D8688C',accent:'#8A2C50',stroke:'#C06884',leaf:'#4A7A3A'},
+    花語:['短暫的美','珍惜當下','新的開始','純粹的心'],
+    象徵:'櫻花盛開時滿樹繁花，不久便隨風飄落，這份「盛開即是告別」的短暫，讓人學會珍惜眼前。它也象徵春天與新的開始，是許多人在畢業、轉變時刻特別有感的一種花。',
+    典故:'台灣原生的山櫻花與常見的緋寒櫻（Prunus campanulata）每年早春綻放，是台灣賞櫻的代表。日本文化中的「物哀」與「花見」，則賦予櫻花珍惜短暫之美的情感意涵。櫻花磚以細緻的五瓣花形與粉色漸層，呈現這份輕盈又不捨的情緒。',
+    情緒:'你的情緒是「敏感珍惜型」。你對「正在發生」的事特別有感，也容易被離別、轉變牽動；但正因為如此，你比一般人更懂得把握每一個值得紀念的瞬間。',
+    幸運色:'櫻粉與月白',lc:['#FAD0DA','#F4F4FA'],相配:['桃花','蓮花'],trait:'短暫 · 珍惜 · 全新開始',
+    big5_dim:'O',big5_body:'你對美與變化有高度的感受力，願意擁抱新的開始，也懂得在轉變中看見價值，是善於從平凡時刻裡發現詩意的人。'}
 };
 
 // ══════════════════════════════════════════
@@ -1750,7 +1853,7 @@ var B5Flowers = {
   N: ['plum_butterfly', 'wisteria', 'narcissus', 'orchid_butterfly']
 };
 
-// Big5 × 今日色彩情緒 → 花磚對應（所有20種花磚都可能出現）
+// Big5 × 今日色彩情緒 → 花磚對應（所有26種花磚都可能出現）
 // mood groups: warm(red/orange/yellow), cool(green/teal/blue), deep(purple/grey/brown/black), soft(pink/white)
 var B5ColorFlowers = {
   O: { warm: 'lotus_fish',      cool: 'butterfly',   deep: 'lotus',          soft: 'orchid_butterfly' },
@@ -1758,6 +1861,13 @@ var B5ColorFlowers = {
   E: { warm: 'peony',           cool: 'rose_crane',   deep: 'wisteria',       soft: 'rose'             },
   A: { warm: 'sunflower',       cool: 'osmanthus',    deep: 'orchid',         soft: 'jasmine'          },
   N: { warm: 'hibiscus',        cool: 'fish',         deep: 'plum_butterfly', soft: 'deer'             }
+};
+// 新增六款：與原本花磚共用同一個「大五 × 今日顏色」格子，符合時隨機二選一
+var B5ColorExtra = {
+  O: { soft: ['sakura'] },
+  E: { warm: ['orangelily'] },
+  A: { warm: ['peachblossom'], soft: ['daisy'] },
+  N: { cool: ['morningglory'], soft: ['begonia'] }
 };
 var B5Names = {O:'開放性（Openness）',C:'盡責性（Conscientiousness）',E:'外向性（Extraversion）',A:'親和性（Agreeableness）',N:'神經質（Neuroticism）'};
 var B5Desc  = {O:'富想像力，對新體驗充滿好奇，善於感受美感與創造力。',C:'自律、有條理，對目標持之以恆，注重細節與品質。',E:'精力充沛，善於社交，在人群中獲得能量，表達力強。',A:'溫柔體貼，重視和諧，對他人充滿同理心與關懷。',N:'情感細膩，感受力強，對環境變化高度敏感，內省深沉。'};
@@ -2161,7 +2271,7 @@ function renderSEL(topDim, accentColor) {
 function showResult() {
   var topDim = 'O', topVal = -1;
   ['O','C','E','A','N'].forEach(function(d){ if((qScore[d]||0)>topVal){topVal=qScore[d]||0;topDim=d;} });
-  // 結合今日色彩情緒與Big5維度，從20種花磚中選出最符合的一種
+  // 結合今日色彩情緒與Big5維度，從26種花磚中選出最符合的一種
   var mood;
   if (todayColorId) {
     mood = getColorMood(todayColorId);
@@ -2171,6 +2281,11 @@ function showResult() {
     mood = moods[Math.floor(Math.random() * moods.length)];
   }
   var best = (B5ColorFlowers[topDim] && B5ColorFlowers[topDim][mood]) || B5Flowers[topDim][0];
+  var extra = B5ColorExtra[topDim] && B5ColorExtra[topDim][mood];
+  if (extra && extra.length) {
+    var pool = [best].concat(extra);
+    best = pool[Math.floor(Math.random() * pool.length)];
+  }
   currentResult = best;
   var f = FD[best], cfgKey = f.cfgKey, c = f.c;
   switchScreen('qs-quiz', 'qs-result');
@@ -2484,7 +2599,7 @@ function buildQRv() {
 // ══════════════════════════════════════════
 function buildHero() {
   var bg = document.getElementById('hero-bg');
-  var keys = ['rose','narcissus','lotus','chrysanthemum','plum','orchid','rose_crane','lotus_fish','plum_butterfly','wisteria','crane','butterfly','osmanthus','peony','deer','sunflower','jasmine','orchid_butterfly'];
+  var keys = ['rose','narcissus','lotus','chrysanthemum','plum','orchid','rose_crane','lotus_fish','plum_butterfly','wisteria','crane','butterfly','osmanthus','peony','deer','sunflower','jasmine','orchid_butterfly','daisy','morningglory','orangelily','peachblossom','begonia','sakura'];
   for (var i = 0; i < 35; i++) {
     var d = document.createElement('div');
     d.innerHTML = tileNew(keys[i % keys.length], 88);
