@@ -2084,8 +2084,175 @@ function mgWin(){
 }
 function mgNext(){ if (mgLv < MG_LEVELS.length-1) mgStart(mgLv+1); }
 
+// ══════════════════════════════════════════
+// 圖鑑：搜尋與花語篩選
+// ══════════════════════════════════════════
+function buildCollSearch() {
+  var inp = document.getElementById('cs-input'); if (!inp) return;
+  var cnt = {};
+  Object.keys(FD).forEach(function(k){ FD[k].花語.forEach(function(w){ cnt[w] = (cnt[w]||0)+1; }); });
+  var chips = ['平安','愛情','富貴','長壽','純潔','好運','堅強','團圓'];
+  var words = Object.keys(cnt).sort(function(a,b){ return cnt[b]-cnt[a]; });
+  var box = document.getElementById('cs-chips');
+  var pick = []; chips.forEach(function(w){ if (cnt[w]) pick.push(w); });
+  words.forEach(function(w){ if (pick.length < 10 && pick.indexOf(w) < 0) pick.push(w); });
+  box.innerHTML = pick.map(function(w){ return '<button class="cs-chip" onclick="csPick(\'' + w + '\')">' + w + '</button>'; }).join('');
+  Object.keys(FD).forEach(function(k){});
+  document.querySelectorAll('.tile-card').forEach(function(el){
+    var nm = el.querySelector('.tc-name'); if (!nm) return;
+    var key = Object.keys(FD).filter(function(k){ return FD[k].name === nm.textContent; })[0];
+    if (key) el.setAttribute('data-k', key);
+  });
+  inp.addEventListener('input', csRun);
+}
+function csPick(w) { var i = document.getElementById('cs-input'); i.value = (i.value === w ? '' : w); csRun(); }
+function csRun() {
+  var q = document.getElementById('cs-input').value.replace(/\s+/g,'').toLowerCase();
+  var wrap = document.getElementById('coll-wrap'), n = 0;
+  document.querySelectorAll('.cs-chip').forEach(function(c){ c.classList.toggle('on', q && c.textContent === q); });
+  wrap.classList.toggle('coll-search-on', !!q);
+  document.querySelectorAll('.tile-card').forEach(function(el){
+    var f = FD[el.getAttribute('data-k')]; if (!f) return;
+    var hay = (f.name + f.latin + f.花語.join('') + (f.情緒||'') + (f.象徵||'') + (f.幸運色||'')).replace(/\s+/g,'').toLowerCase();
+    var hit = !q || hay.indexOf(q) >= 0;
+    el.style.display = hit ? '' : 'none'; if (hit && q) n++;
+  });
+  var msg = document.getElementById('cs-msg');
+  msg.textContent = !q ? '' : (n ? '找到 ' + n + ' 款花磚' : '找不到符合的花磚，換個關鍵字試試');
+}
+
+// ══════════════════════════════════════════
+// 測驗結果：下載分享圖（9:16 限動尺寸）
+// ══════════════════════════════════════════
+var SHARE_QR = '111111100110110101010111001111111,100000101010001110111101101000001,101110100011011101101000001011101,101110100110111011100011001011101,101110101110101010101101001011101,100000100110111111110011101000001,111111101010101010101010101111111,000000000110010101010101100000000,101010100110010011001110100010010,110100010011010001001010111100001,110110111110101000100110101100111,111000000011111011101101000010000,011001110110001110101111011001011,111010001001001110110100101001001,100010110011010110101010010111011,011111001001011011011101001111010,001111110001010111011110111000000,101001010010010010101010101100011,001001110101110001001100100000111,000010011111011100001100000110010,011001101101010100011101011001010,001110011110111101001000111000111,101010111010011000000010000011111,011011010101101101111100100110001,101011110010100011011111111110001,000000001110000011000010100011011,111111100101000010101011101010111,100000100001101011110100100010000,101110101110000110101100111111000,101110100001001111101110000011001,101110101011110111101110000011001,100000100000001011011101111010010,111111101100011111100110111010011';
+function downloadShare() {
+  if (!currentResult) return;
+  var f = FD[currentResult], topDim = currentTopDim || f.big5_dim || 'O';
+  var colorObj = COLOR_OPTIONS.find(function(x){ return x.id === todayColorId; }) || COLOR_OPTIONS[4];
+  Promise.all([_loadTileImg(f.cfgKey, false), _fontsReady()]).then(function(r) {
+    var img = r[0], W = 1080, H = 1920, cv = document.createElement('canvas');
+    cv.width = W; cv.height = H; var ctx = cv.getContext('2d');
+    var SERIF = '"Noto Serif TC", "Songti TC", serif', acc = f.c.accent || f.c.frame || '#8A4A60', fr = f.c.frame || acc;
+    ctx.fillStyle = '#F3EEE5'; ctx.fillRect(0, 0, W, H);
+    var g = ctx.createLinearGradient(0, 0, 0, H * 0.55); g.addColorStop(0, _hexA(f.c.inner_bg || fr, 0.55)); g.addColorStop(1, _hexA(f.c.inner_bg || fr, 0));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = _hexA(fr, 0.6); ctx.lineWidth = 3; ctx.strokeRect(40, 40, W - 80, H - 80);
+    ctx.strokeStyle = _hexA(fr, 0.25); ctx.lineWidth = 1.5; ctx.strokeRect(56, 56, W - 112, H - 112);
+    ctx.textAlign = 'center';
+    ctx.font = 'italic 700 34px "Playfair Display", serif'; ctx.fillStyle = _hexA(fr, 0.85);
+    ctx.fillText('Taiwan Tiles', W/2, 140);
+    ctx.font = '400 26px ' + SERIF; ctx.fillStyle = _hexA('#3C3530', 0.55);
+    ctx.fillText('今 天 的 我 ， 是 哪 一 塊 花 磚 ？', W/2, 196);
+    var ts = 640, tx = (W - ts)/2, ty = 260;
+    ctx.save(); ctx.shadowColor = 'rgba(44,30,15,0.28)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
+    ctx.fillStyle = '#fff'; ctx.fillRect(tx, ty, ts, ts); ctx.restore();
+    if (img) { var s = Math.min(img.width, img.height), sx = (img.width - s)/2, sy = (img.height - s)/2; ctx.drawImage(img, sx, sy, s, s, tx, ty, ts, ts); }
+    ctx.fillStyle = '#3C3530'; ctx.font = '900 112px ' + SERIF;
+    ctx.fillText(f.name, W/2, ty + ts + 150);
+    ctx.font = 'italic 400 36px "Playfair Display", serif'; ctx.fillStyle = acc;
+    ctx.fillText(f.latin, W/2, ty + ts + 208);
+    var tags = f.花語.slice(0, 4), y = ty + ts + 290;
+    ctx.font = '700 32px ' + SERIF;
+    var wds = tags.map(function(t){ return ctx.measureText(t).width + 56; });
+    var rows = [[], []], rw = [0, 0], ri = 0;
+    tags.forEach(function(t, i){ if (rw[ri] + wds[i] + 18 > W - 220 && ri === 0) ri = 1; rows[ri].push(i); rw[ri] += wds[i] + 18; });
+    rows.forEach(function(row, ri2){
+      var total = row.reduce(function(a, i){ return a + wds[i] + 18; }, -18), x = (W - total)/2;
+      row.forEach(function(i){
+        ctx.fillStyle = _hexA(acc, 0.1); _cardRR(ctx, x, y - 38 + ri2*74, wds[i], 56, 28); ctx.fill();
+        ctx.strokeStyle = _hexA(acc, 0.5); ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = acc; ctx.fillText(tags[i], x + wds[i]/2, y + ri2*74); x += wds[i] + 18;
+      });
+    });
+    var iy = y + 150;
+    ctx.fillStyle = _hexA('#3C3530', 0.55); ctx.font = '400 28px ' + SERIF;
+    ctx.fillText('底 色 ｜ ' + (B5Names[topDim] || '').replace('（', ' ').replace('）', ''), W/2, iy);
+    ctx.fillStyle = colorObj.hex; ctx.beginPath(); ctx.arc(W/2 - 100, iy + 62, 22, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#3C3530'; ctx.textAlign = 'left'; ctx.font = '700 34px ' + SERIF;
+    ctx.fillText('今日釉色  ' + colorObj.name, W/2 - 62, iy + 74);
+    ctx.textAlign = 'center';
+    // QR + 邀請
+    var n = SHARE_QR.split(',').length, rowsQ = SHARE_QR.split(','), cell = 7, qs = (n + 4) * cell, qx = W/2 - qs/2, qy = H - 470;
+    ctx.fillStyle = '#fff'; ctx.fillRect(qx, qy, qs, qs); ctx.fillStyle = '#2c2418';
+    for (var a = 0; a < n; a++) for (var b = 0; b < n; b++) if (rowsQ[a][b] === '1') ctx.fillRect(qx + (b+2)*cell, qy + (a+2)*cell, cell, cell);
+    ctx.fillStyle = acc; ctx.font = '700 30px ' + SERIF; ctx.fillText('掃 描 ， 測 測 你 是 哪 一 塊 花 磚', W/2, qy + qs + 56);
+    ctx.fillStyle = _hexA('#3C3530', 0.5); ctx.font = '400 22px ' + SERIF; ctx.fillText('台灣花磚 · Taiwan Tile', W/2, qy + qs + 100);
+    cv.toBlob(function(blob){ _saveBlob(blob, '花磚分享圖_' + f.name + '.png'); }, 'image/png');
+  });
+}
+
+// ══════════════════════════════════════════
+// 小遊戲：花語猜猜
+// ══════════════════════════════════════════
+function gmTab(w) {
+  document.getElementById('gm-flip').style.display = w === 'flip' ? '' : 'none';
+  document.getElementById('gm-quiz').style.display = w === 'quiz' ? '' : 'none';
+  document.getElementById('gt-flip').classList.toggle('on', w === 'flip');
+  document.getElementById('gt-quiz').classList.toggle('on', w === 'quiz');
+  if (w === 'quiz' && !QZG.list.length) qzStart();
+}
+var QZG = {i:0, score:0, streak:0, list:[], lock:false};
+function _shuf(a) { return a.slice().sort(function(){ return Math.random() - 0.5; }); }
+function qzStart() {
+  QZG.list = _shuf(Object.keys(FD)).slice(0, 10); QZG.i = 0; QZG.score = 0; QZG.streak = 0;
+  document.getElementById('qz-win').classList.remove('show');
+  document.getElementById('qz-box').style.display = '';
+  qzRender();
+}
+function qzStat() {
+  document.getElementById('qz-n').textContent = Math.min(QZG.i + 1, 10) + '/10';
+  document.getElementById('qz-s').textContent = QZG.score;
+  document.getElementById('qz-st').textContent = QZG.streak;
+}
+function qzRender() {
+  QZG.lock = false; qzStat();
+  var k = QZG.list[QZG.i], f = FD[k], box = document.getElementById('qz-box'), others = Object.keys(FD).filter(function(x){ return x !== k; });
+  var h;
+  if (QZG.i % 2 === 0) {
+    var right = f.花語[Math.floor(Math.random() * f.花語.length)], pool = [];
+    _shuf(others).forEach(function(o){ FD[o].花語.forEach(function(w){ if (f.花語.indexOf(w) < 0 && pool.indexOf(w) < 0) pool.push(w); }); });
+    var opts = _shuf([right].concat(_shuf(pool).slice(0, 3)));
+    h = '<div class="qz-tile">' + tileNew(f.cfgKey, 150) + '</div><div class="qz-q">這塊花磚的花語是？</div><div class="qz-opts">' +
+      opts.map(function(w){ return '<button class="qz-opt" data-ok="' + (w === right ? 1 : 0) + '" onclick="qzAns(this)">' + w + '</button>'; }).join('') + '</div>';
+  } else {
+    var word = f.花語[Math.floor(Math.random() * f.花語.length)];
+    var wrong = _shuf(others.filter(function(o){ return FD[o].花語.indexOf(word) < 0; })).slice(0, 3);
+    var ks = _shuf([k].concat(wrong));
+    h = '<div class="qz-q" style="margin-top:6px;">哪一塊花磚的花語是「' + word + '」？</div><div class="qz-opts tiles">' +
+      ks.map(function(o){ return '<button class="qz-opt qz-t" data-ok="' + (o === k ? 1 : 0) + '" onclick="qzAns(this)">' + tileNew(FD[o].cfgKey, 120) + '<span>' + FD[o].name + '</span></button>'; }).join('') + '</div>';
+  }
+  box.innerHTML = h + '<div class="qz-fb" id="qz-fb"></div>';
+}
+function qzAns(btn) {
+  if (QZG.lock) return; QZG.lock = true;
+  var ok = btn.getAttribute('data-ok') === '1', f = FD[QZG.list[QZG.i]];
+  document.querySelectorAll('.qz-opt').forEach(function(b){ b.classList.add(b.getAttribute('data-ok') === '1' ? 'right' : (b === btn ? 'wrong' : 'dim')); });
+  if (ok) { QZG.score++; QZG.streak++; } else { QZG.streak = 0; }
+  qzStat();
+  var last = QZG.i === 9;
+  document.getElementById('qz-fb').innerHTML = '<div class="qz-res ' + (ok ? 'ok' : 'no') + '">' + (ok ? '答對了 ✦' : '再接再厲') + '</div>' +
+    '<div class="qz-exp"><b>' + f.name + '</b>　' + f.花語.join('、') + '<br>' + (f.象徵 || '').split('。')[0] + '。</div>' +
+    '<button class="qz-next" onclick="qzNext()">' + (last ? '看結果' : '下一題 →') + '</button>';
+}
+function qzNext() { QZG.i++; if (QZG.i >= 10) qzEnd(); else qzRender(); }
+function qzEnd() {
+  var sc = QZG.score, t = sc >= 9 ? '花磚達人' : sc >= 6 ? '花磚玩家' : '花磚新手', best = 0;
+  try { best = parseInt(localStorage.getItem('qz_best') || '0', 10) || 0; if (sc > best) { localStorage.setItem('qz_best', String(sc)); best = sc; } } catch (e) {}
+  document.getElementById('qz-box').style.display = 'none';
+  document.getElementById('qz-win-text').innerHTML = '答對 ' + sc + ' / 10　獲得稱號「' + t + '」' + (best ? '<br>個人最佳：' + best + ' / 10' : '');
+  document.getElementById('qz-win').classList.add('show');
+  document.getElementById('qz-n').textContent = '10/10';
+}
+
+// ══════════════════════════════════════════
+// 首頁入口卡片
+// ══════════════════════════════════════════
+function buildHomeEntries() {
+  document.querySelectorAll('[data-tile]').forEach(function(el){ el.innerHTML = tileNew(el.getAttribute('data-tile'), 96); });
+}
+
 function _safe(fn){ try{ fn(); }catch(e){ if(window.console) console.error(e); } }
-_safe(buildCollection); _safe(buildB5); _safe(buildHero); _safe(buildBig5Cards); _safe(buildCardsQR); _safe(buildCardGallery);
+_safe(buildCollection); _safe(buildB5); _safe(buildHero); _safe(buildBig5Cards); _safe(buildCardsQR); _safe(buildCardGallery); _safe(buildCollSearch); _safe(buildHomeEntries);
 if (document.getElementById('mg-levels')) { _safe(mgBuildLevels); }
 if (document.getElementById('wall-grid')) { _safe(renderWall); }
 (function buildFlowTiles(){

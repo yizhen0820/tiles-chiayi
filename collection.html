@@ -26,11 +26,16 @@
 </nav>
 
 <main class="pg">
-<div class="section">
+<div class="section" id="coll-wrap">
   <div class="section-inner" id="collection">
     <div class="sec-eye">C O L L E C T I O N &nbsp;·&nbsp; 花 的 圖 鑑</div>
     <h2 class="sec-title">花磚圖鑑</h2>
     <p class="sec-desc">點擊每塊花磚，探索它的花語、情緒傾向、象徵意義與歷史典故。</p>
+    <div class="cs-box">
+      <input id="cs-input" class="cs-input" type="text" placeholder="搜尋花磚：輸入名稱或花語，例如「蓮花」「平安」" autocomplete="off">
+      <div class="cs-chips" id="cs-chips"></div>
+      <div class="cs-msg" id="cs-msg"></div>
+    </div>
     <div class="coll-tabs">
       <button class="tab-btn active" onclick="switchTab('flowers',this)">花 卉 磚</button>
       <button class="tab-btn" onclick="switchTab('animals',this)">動 物 磚</button>

@@ -30,8 +30,10 @@
 <div class="section game-section" id="game">
   <div class="section-inner">
     <div class="sec-eye">M I N I &nbsp; G A M E &nbsp;·&nbsp; 小 遊 戲</div>
-    <h2 class="sec-title">花磚翻翻樂</h2>
-    <p class="sec-desc">翻開兩張卡牌，找到一模一樣的花磚就配對成功。從 6 款開始，一關一關慢慢增加，最後挑戰全部 26 款，順便把每塊花磚的樣子與花語記起來。</p>
+    <h2 class="sec-title">花磚小遊戲</h2>
+    <p class="sec-desc">兩款遊戲任你選：「花磚翻翻樂」翻牌配對，從 6 款慢慢挑戰到全部 26 款；「花語猜猜」考考你，認不認得每塊花磚的花語。</p>
+    <div class="gm-tabs"><button class="gm-tab on" id="gt-flip" onclick="gmTab('flip')">花 磚 翻 翻 樂</button><button class="gm-tab" id="gt-quiz" onclick="gmTab('quiz')">花 語 猜 猜</button></div>
+    <div id="gm-flip">
     <div class="mg-levels" id="mg-levels"></div>
     <div class="mg-stats">
       <span>步 數<b id="mg-moves">0</b></span>
@@ -46,6 +48,12 @@
       <p id="mg-win-text"></p>
       <button id="mg-next" onclick="mgNext()">挑戰下一關 →</button>
       <button class="alt" onclick="mgStart(mgLv)">再玩一次</button>
+    </div>
+    </div>
+    <div id="gm-quiz" style="display:none;">
+      <div class="mg-stats"><span>題 數<b id="qz-n">1/10</b></span><span>答 對<b id="qz-s">0</b></span><span>連 對<b id="qz-st">0</b></span></div>
+      <div class="qz-box" id="qz-box"></div>
+      <div class="mg-win" id="qz-win"><h3>挑 戰 完 成 ❀</h3><p id="qz-win-text"></p><button onclick="qzStart()">再玩一次</button></div>
     </div>
   </div>
 </div>
