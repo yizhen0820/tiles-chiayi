@@ -457,7 +457,11 @@ footer{background:var(--ink2);color:var(--sand-light);padding:14px 20px 10px;tex
 .cs-chip:hover,.cs-chip.on{background:var(--rose);color:#FAF8F5;border-color:var(--rose);}
 .cs-msg{min-height:20px;margin-top:10px;font-size:12px;letter-spacing:2px;color:var(--rose);}
 .coll-search-on .coll-tabs{display:none;}
-.coll-search-on .tab-content{display:grid!important;margin-bottom:14px;}
+.coll-search-on .tab-content{display:none!important;}
+.cs-results{display:none;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;}
+.coll-search-on .cs-results{display:grid;}
+.cs-group{grid-column:1/-1;font-size:11px;letter-spacing:5px;color:var(--rose);border-bottom:1px solid var(--rule);padding:8px 0 6px;margin-top:10px;}
+.cs-group:first-child{margin-top:0;}
 /* ── 小遊戲分頁 + 花語猜猜 ── */
 .gm-tabs{display:flex;justify-content:center;gap:0;margin:0 auto 26px;border-bottom:1px solid var(--rule);max-width:420px;}
 .gm-tab{flex:1;font-family:'Noto Serif TC',serif;font-size:13px;letter-spacing:4px;padding:12px 0;background:transparent;border:none;border-bottom:2px solid transparent;color:var(--ink2);cursor:pointer;opacity:.6;}

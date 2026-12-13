@@ -2089,13 +2089,12 @@ function mgNext(){ if (mgLv < MG_LEVELS.length-1) mgStart(mgLv+1); }
 // ══════════════════════════════════════════
 function buildCollSearch() {
   var inp = document.getElementById('cs-input'); if (!inp) return;
-  var cnt = {};
-  Object.keys(FD).forEach(function(k){ FD[k].花語.forEach(function(w){ cnt[w] = (cnt[w]||0)+1; }); });
-  var chips = ['平安','愛情','富貴','長壽','純潔','好運','堅強','團圓'];
-  var words = Object.keys(cnt).sort(function(a,b){ return cnt[b]-cnt[a]; });
-  var box = document.getElementById('cs-chips');
-  var pick = []; chips.forEach(function(w){ if (cnt[w]) pick.push(w); });
-  words.forEach(function(w){ if (pick.length < 10 && pick.indexOf(w) < 0) pick.push(w); });
+  var cand = ['熱情','溫柔','美麗','長壽','自由','思念','吉祥','祝福','愛情','高雅','純潔','堅強','幸福','富貴'];
+  var box = document.getElementById('cs-chips'), pick = [];
+  cand.forEach(function(w){
+    var n = Object.keys(FD).filter(function(k){ var f = FD[k]; return (f.name + f.花語.join('') + (f.情緒||'') + (f.象徵||'') + (f.幸運色||'')).indexOf(w) >= 0; }).length;
+    if (n >= 2 && pick.length < 9) pick.push(w);
+  });
   box.innerHTML = pick.map(function(w){ return '<button class="cs-chip" onclick="csPick(\'' + w + '\')">' + w + '</button>'; }).join('');
   Object.keys(FD).forEach(function(k){});
   document.querySelectorAll('.tile-card').forEach(function(el){
@@ -2106,17 +2105,31 @@ function buildCollSearch() {
   inp.addEventListener('input', csRun);
 }
 function csPick(w) { var i = document.getElementById('cs-input'); i.value = (i.value === w ? '' : w); csRun(); }
+var CS_CARDS = [];
 function csRun() {
   var q = document.getElementById('cs-input').value.replace(/\s+/g,'').toLowerCase();
-  var wrap = document.getElementById('coll-wrap'), n = 0;
+  var wrap = document.getElementById('coll-wrap'), res = document.getElementById('cs-results'), n = 0;
   document.querySelectorAll('.cs-chip').forEach(function(c){ c.classList.toggle('on', q && c.textContent === q); });
-  wrap.classList.toggle('coll-search-on', !!q);
-  document.querySelectorAll('.tile-card').forEach(function(el){
-    var f = FD[el.getAttribute('data-k')]; if (!f) return;
-    var hay = (f.name + f.latin + f.花語.join('') + (f.情緒||'') + (f.象徵||'') + (f.幸運色||'')).replace(/\s+/g,'').toLowerCase();
-    var hit = !q || hay.indexOf(q) >= 0;
-    el.style.display = hit ? '' : 'none'; if (hit && q) n++;
+  if (!CS_CARDS.length) document.querySelectorAll('.tile-card').forEach(function(el){
+    el.setAttribute('data-home', el.parentNode.id); CS_CARDS.push(el);
   });
+  wrap.classList.toggle('coll-search-on', !!q);
+  res.innerHTML = '';
+  var titles = {'tab-flowers':'花 卉 磚','tab-animals':'動 物 磚','tab-museum':'組 合 磚 ｜ 花 ＋ 動 物'}, last = '';
+  CS_CARDS.forEach(function(el){
+    var f = FD[el.getAttribute('data-k')], home = el.getAttribute('data-home');
+    if (!f) return;
+    var hay = (f.name + f.latin + f.花語.join('') + (f.情緒||'') + (f.象徵||'') + (f.幸運色||'')).replace(/\s+/g,'').toLowerCase();
+    var hit = q && hay.indexOf(q) >= 0;
+    if (hit) {
+      if (home !== last) { var h = document.createElement('div'); h.className = 'cs-group'; h.textContent = titles[home] || ''; res.appendChild(h); last = home; }
+      res.appendChild(el); n++;
+    } else if (el.parentNode !== document.getElementById(home)) {
+      document.getElementById(home).appendChild(el);
+    }
+  });
+  // 還原時維持原本順序
+  if (!q) CS_CARDS.forEach(function(el){ document.getElementById(el.getAttribute('data-home')).appendChild(el); });
   var msg = document.getElementById('cs-msg');
   msg.textContent = !q ? '' : (n ? '找到 ' + n + ' 款花磚' : '找不到符合的花磚，換個關鍵字試試');
 }
