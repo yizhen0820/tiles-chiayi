@@ -2011,6 +2011,13 @@ function scrollToQuiz() {
     var el = (scr && (scr.querySelector('.qcard') || scr)) || document.getElementById('quiz');
     if (!el) return;
     window.scrollTo({top: _absTop(el) - 76, behavior: 'smooth'});
+    // 圖片載入或版面變動後再校正一次，確保停在方框上緣
+    [700, 1500].forEach(function(ms){
+      setTimeout(function(){
+        var d = _absTop(el) - 76 - window.pageYOffset;
+        if (Math.abs(d) > 8) window.scrollTo({top: _absTop(el) - 76, behavior: 'smooth'});
+      }, ms);
+    });
   }, 120);
 }
 
