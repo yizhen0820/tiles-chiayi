@@ -337,7 +337,7 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
 .ws-lbl{font-size:9px;letter-spacing:2px;color:var(--ink2);opacity:0.55;margin-top:3px;}
 /* ── SEL BLOCKS (already defined, keep) ── */
 /* ── CARD FLOW STEPS ── */
-.card-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:start;margin-bottom:44px;}
+.card-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:stretch;margin-bottom:44px;}
 .card-flow-step{background:var(--warm-white);border:1px solid var(--rule);padding:28px 22px;text-align:center;position:relative;transition:background 0.25s;}
 .card-flow-step:hover{background:rgba(237,217,224,0.2);}
 .cfs-num{font-family:'Playfair Display',serif;font-size:42px;font-style:italic;font-weight:700;color:var(--rose-pale);line-height:1;margin-bottom:12px;}
@@ -410,7 +410,7 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
   <div class="section-inner">
     <div class="sec-eye">T I L E &nbsp; C A R D S &nbsp;·&nbsp; 花 磚 卡 牌</div>
     <h2 class="sec-title">26 款花磚卡牌</h2>
-    <p class="sec-desc">每張卡牌尺寸為 63×88mm，內容包含花磚圖案、花語、底色與今日釉色、今日 SEL 任務、花磚歷史典故與相配的花磚。挑一張你喜歡的，下載成電子版卡牌。想知道哪一張屬於今天的你，可以先到首頁完成花磚測驗。</p>
+    <p class="sec-desc">每張卡牌尺寸為 63×88mm，內容包含花磚圖案、花語、底色與代表釉色、代表 SEL 任務、花磚歷史典故與相配的花磚。挑一張你喜歡的，下載成電子版卡牌。想知道哪一張屬於今天的你，可以先到首頁完成花磚測驗。</p>
     <a class="qr-link" href="index.html#quiz" style="margin:-20px 0 34px;">前 往 花 磚 測 驗 →</a>
     <div class="cg-grid" id="cg-grid"></div>
   </div>
@@ -2263,7 +2263,7 @@ function _drawCard(f, cfg, topDim, colorObj, taskData, tileImg, compat, scale) {
   ctx.textAlign = 'left';
   ctx.font = '400 11px ' + SERIF; ctx.fillStyle = _hexA(ink, 0.55);
   ctx.fillText('底 色 · 你 的 天 性', lx + 14, y + 20);
-  ctx.fillText('今 日 釉 色', rx + 14, y + 20);
+  ctx.fillText(colorObj.rep ? '代 表 釉 色' : '今 日 釉 色', rx + 14, y + 20);
   ctx.font = '700 17px ' + SERIF; ctx.fillStyle = accent;
   ctx.fillText((B5Names[topDim] || '').replace('（', ' ').replace('）', ''), lx + 14, y + 44);
   var cx2 = lx + 14, cy2 = y + 63;
@@ -2281,7 +2281,7 @@ function _drawCard(f, cfg, topDim, colorObj, taskData, tileImg, compat, scale) {
 
   // 今日 SEL 任務
   ctx.fillStyle = _hexA(fr, 0.12); _cardRR(ctx, lx, y, bw, tbh, 8); ctx.fill();
-  ctx.font = '700 12px ' + SERIF; ctx.fillStyle = accent; ctx.fillText('✦  今 日 SEL 任 務', lx + 14, y + 22);
+  ctx.font = '700 12px ' + SERIF; ctx.fillStyle = accent; ctx.fillText(colorObj.rep ? '✦  代 表 SEL 任 務' : '✦  今 日 SEL 任 務', lx + 14, y + 22);
   ctx.font = '400 13px ' + SERIF; ctx.fillStyle = ink;
   tLines.forEach(function(ln, i) { ctx.fillText(ln, lx + 14, y + 43 + i * lineH); });
   y += tbh + 10;
@@ -2379,7 +2379,7 @@ function _cardInfoForKey(key) {
   if (!dim) { dim = f.big5_dim || 'O'; mood = 'soft'; }
   var cid = {warm: 'red', cool: 'green', deep: 'purple', soft: 'pink'}[mood];
   var colorObj = COLOR_OPTIONS.find(function(x){ return x.id === cid; }) || COLOR_OPTIONS[4];
-  return {f: f, cfg: TILE_CFG[f.cfgKey], topDim: dim, colorObj: colorObj, taskData: (TASKS[dim] || TASKS.O)[mood]};
+  return {f: f, cfg: TILE_CFG[f.cfgKey], topDim: dim, colorObj: Object.assign({rep: true}, colorObj), taskData: (TASKS[dim] || TASKS.O)[mood]};
 }
 function downloadCardByKey(key) {
   var i = _cardInfoForKey(key);
