@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>花磚動畫 · 台灣花磚</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Taiwan Tiles</a>
+  <div class="nav-links">
+    <a href="culture.html">文 化</a>
+    <a href="history.html">歷 史</a>
+    <a href="craft.html">工 藝</a>
+    <a href="collection.html">花 磚 圖 鑑</a>
+    <a href="quiz.html">花 磚 測 驗</a>
+    <a href="cards.html">性 格 卡 牌</a>
+    <a href="game.html">小 遊 戲</a>
+    <a href="video.html" class="active">花 磚 動 畫</a>
+    <a href="wall.html">我 的 花 磚 牆</a>
+  </div>
+</nav>
+
+<main class="pg">
+<div class="section card-section">
+  <div class="section-inner">
+    <div class="sec-eye">T I L E &nbsp; A N I M A T I O N &nbsp;·&nbsp; 花 磚 動 畫</div>
+    <h2 class="sec-title">花磚動起來</h2>
+    <p class="sec-desc">讓靜止的花磚圖案「活」過來。點下方縮圖，或用左右箭頭切換不同花磚的動畫；影片播完會自動接著播下一支。</p>
+    <div class="vd-stage">
+      <video id="vd-player" playsinline muted preload="metadata" controls></video>
+      <button class="vd-arrow vd-prev" onclick="vdGo(-1)" aria-label="上一支">‹</button>
+      <button class="vd-arrow vd-next" onclick="vdGo(1)" aria-label="下一支">›</button>
+    </div>
+    <div class="vd-info">
+      <div class="vd-name" id="vd-name"></div>
+      <div class="vd-latin" id="vd-latin"></div>
+      <div class="vd-tags" id="vd-tags"></div>
+    </div>
+    <div class="vd-ctrl">
+      <button id="vd-auto" class="on" onclick="vdToggleAuto()">自 動 輪 播：開</button>
+      <span id="vd-count"></span>
+    </div>
+    <div class="vd-thumbs" id="vd-thumbs"></div>
+    <p class="vd-note">本頁動畫由 AI（Gemini）生成，僅作為展示與推廣用途。<br>花磚圖案版權屬各原典藏單位所有。</p>
+  </div>
+</div>
+<script>
+var VD = ['narcissus','rose','lotus','orchid','osmanthus','sunflower'], vdI = 0, vdAuto = true;
+function vdLoad(i, play) {
+  vdI = (i + VD.length) % VD.length;
+  var k = VD[vdI], v = document.getElementById('vd-player'), f = FD[k];
+  v.poster = 'videos/' + k + '.jpg'; v.src = 'videos/' + k + '.mp4'; v.load();
+  if (play) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  document.getElementById('vd-name').textContent = f.name;
+  document.getElementById('vd-latin').textContent = f.latin;
+  document.getElementById('vd-tags').textContent = f.花語.join('　·　');
+  document.getElementById('vd-count').textContent = (vdI + 1) + ' / ' + VD.length;
+  document.querySelectorAll('.vd-th').forEach(function(t, n){ t.classList.toggle('on', n === vdI); });
+}
+function vdGo(d) { vdLoad(vdI + d, true); }
+function vdToggleAuto() {
+  vdAuto = !vdAuto; var b = document.getElementById('vd-auto');
+  b.classList.toggle('on', vdAuto); b.textContent = '自 動 輪 播：' + (vdAuto ? '開' : '關');
+}
+window.addEventListener('DOMContentLoaded', function(){
+  var box = document.getElementById('vd-thumbs');
+  VD.forEach(function(k, n){
+    var d = document.createElement('div'); d.className = 'vd-th';
+    d.innerHTML = '<img src="videos/' + k + '.jpg" alt="' + FD[k].name + '" loading="lazy"><span>' + FD[k].name + '</span>';
+    d.onclick = function(){ vdLoad(n, true); };
+    box.appendChild(d);
+  });
+  var v = document.getElementById('vd-player');
+  v.addEventListener('ended', function(){ if (vdAuto) vdLoad(vdI + 1, true); });
+  vdLoad(0, false);
+});
+</script>
+</main>
+
+<footer>
+  <div class="footer-logo">台灣花磚 · Taiwan Tile</div>
+  <div class="footer-sub">回 心 磚 義 ｜ 畢 業 專 題 展 覽</div>
+  <div class="footer-dept">嘉義大學 數位學習設計與管理學系 ・ 116 級</div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLBOutside(event)">
+  <div class="lb-card" id="lb-content">
+    <button class="lb-close" onclick="closeLightbox()">✕ 關 閉</button>
+    <div class="lb-tile" id="lb-tile"></div>
+    <div class="lb-name" id="lb-name"></div>
+    <div class="lb-latin" id="lb-latin"></div>
+    <div class="lb-fl" id="lb-fl"></div>
+    <div class="lb-emo-box"><div class="lb-emo-lbl">情 緒 傾 向</div><div class="lb-emo-body" id="lb-emo"></div><div class="lb-colors" id="lb-colors"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">象 徵 意 義</div><div class="lb-sbody" id="lb-sym"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">花 磚 歷 史 典 故</div><div class="lb-sbody" id="lb-hist"></div></div>
+    <div class="lb-sec"><div class="lb-stitle">與 你 相 配 的 花 磚</div><div class="lb-compat" id="lb-compat"></div></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
