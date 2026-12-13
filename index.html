@@ -792,7 +792,8 @@ footer{background:var(--ink2);color:var(--sand-light);padding:44px 20px;text-ali
 
           <button class="ttb-wall-btn" onclick="goToWall()">❀ &nbsp; 把 今 天 加 入 我 的 花 磚 牆</button>
           <button class="retry-btn" onclick="restartQuiz()">↺ &nbsp; 再 測 一 次</button>
-          <button class="dl-card-btn" onclick="downloadCard()">↓ &nbsp; 下 載 我 的 花 磚 卡 牌</button>
+          <button class="dl-card-btn" onclick="downloadCard('png')">↓ &nbsp; 下 載 花 磚 卡 牌 （ 圖 片 PNG ）</button>
+          <button class="dl-card-btn" onclick="downloadCard('pdf')" style="background:transparent;color:var(--rose);border:1px solid var(--rose);">↓ &nbsp; 下 載 列 印 檔 （ PDF · 63×88mm ）</button>
         </div>
       </div>
 
@@ -2319,6 +2320,7 @@ function showResult() {
     best = pool[Math.floor(Math.random() * pool.length)];
   }
   currentResult = best;
+  currentTopDim = topDim;
   var f = FD[best], cfgKey = f.cfgKey, c = f.c;
   switchScreen('qs-quiz', 'qs-result');
   scrollToQuiz();
@@ -2617,13 +2619,11 @@ function buildBig5Cards() {
 function buildQRv() {
   var container = document.getElementById('qr-container-v');
   if (!container) return;
-  var size=160,cell=10,cols=16;
-  var seed=[1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,0,0,0,0,0,1,0,0,1,0,1,0,0,1,0,1,0,1,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1,1,0,1,0,0,1,0,1,0,0,1,0,1,0,1,1,1,0,1,0,1,1,1,0,1,0,1,0,1,0,0,0,0,0,1,0,0,0,1,0,0,0,1,0,1,1,1,1,1,1,1,0,1,0,1,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,1,0,1,0,1,1,1,0,1,1,1,0,1,0,1,0,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1,1,0,1,1,0,1,0,1,0,1,1,1,0,1,0,0,1,1,0,0,1,0,1,0,1,0,0,0,1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,0,1,1,1,1,1,1,1,0,1,0,1,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-  var rects='';
-  seed.forEach(function(v,i){if(v){var cx=(i%cols)*cell+4,cy=Math.floor(i/cols)*cell+4;rects+='<rect x="'+cx+'" y="'+cy+'" width="'+(cell-1)+'" height="'+(cell-1)+'" fill="#3A3530"/>';}});
-  container.innerHTML='<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" xmlns="http://www.w3.org/2000/svg"><rect width="'+size+'" height="'+size+'" fill="white"/>'+rects+'<rect x="58" y="58" width="44" height="44" fill="white"/></svg>'
-    +'<div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:white;display:flex;align-items:center;justify-content:center;">'+tileNew('lotus',38)+'</div>';
-  container.style.position='relative'; container.style.display='inline-block';
+  var n = QR_ROWS.length, cell = 5, q = 4, size = (n + 2 * q) * cell, rects = '';
+  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+    if (QR_ROWS[r][c] === '1') rects += '<rect x="'+((q+c)*cell)+'" y="'+((q+r)*cell)+'" width="'+cell+'" height="'+cell+'" fill="#1C1C1C"/>';
+  }
+  container.innerHTML = '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="'+size+'" height="'+size+'" fill="#FFFFFF"/>'+rects+'</svg>';
 }
 
 // ══════════════════════════════════════════
@@ -2658,125 +2658,205 @@ var io = new IntersectionObserver(function(es){
 },{threshold:0.1});
 
 var currentResult = null;
+var currentTopDim = null;
 
-function downloadCard() {
-  if (!currentResult) { alert('請先完成測驗再下載卡牌！'); return; }
-  var best = currentResult;
-  var f = FD[best], cfg = TILE_CFG[f.cfgKey];
-  var cardW = 360, cardH = 560;
+// ══════════════════════════════════════════
+// 花磚卡牌下載（PNG 圖片 / PDF 列印檔，63 × 88 mm）
+// ══════════════════════════════════════════
+var SITE_URL = 'https://tiles-chiayi.netlify.app';
+var QR_ROWS = '11111110000110100011001111111,10000010100111000111001000001,10111010000110010001001011101,10111010000101001010001011101,10111010100011001001001011101,10000010011110111111001000001,11111110101010101010101111111,00000000000110010100100000000,10101010001000001101100010010,10101101001101011000001001001,11111111100000111000001110111,00100000011101101101001000010,11100110111010111101101001011,00000000010010110000111001001,01001010001011001010010011011,10100100111100010111000011010,11101110111000001101011001011,01000101100001010100111001101,10110111101110101100001110011,01101100001011110101001111010,10101011100100100100111110000,00000000101010101011100010111,11111110000011001011101011011,10000010010000010110100011010,10111010100110000110111110001,10111010000101001000000110111,10111010110011100100000111001,10000010011010010101111100010,11111110100111101101101111011'.split(',');   // 網站網址的 QR code（29×29）
 
-  // ── 純 SVG 卡牌，完全不用 canvas，無跨域問題 ──
-  var fr = cfg.frame;
-  var tileSize = 220;
-  var tileX = (cardW - tileSize) / 2;
-  var tileY = 48;
+function _cardRR(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+}
+function _cardWrap(ctx, text, maxW) {
+  var lines = [], cur = '';
+  for (var i = 0; i < text.length; i++) {
+    var t = cur + text[i];
+    if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = text[i]; } else { cur = t; }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function _hexA(hex, a) {
+  hex = hex.replace('#', '');
+  return 'rgba(' + parseInt(hex.slice(0,2),16) + ',' + parseInt(hex.slice(2,4),16) + ',' + parseInt(hex.slice(4,6),16) + ',' + a + ')';
+}
+function _loadTileImg(key) {
+  return new Promise(function(resolve) {
+    var file = TILE_IMGS[key];
+    if (!file) { resolve(null); return; }
+    var urls = [encodeURI('tiles/' + file), encodeURI(file)], i = 0;
+    (function tryNext() {
+      if (i >= urls.length) { resolve(null); return; }
+      var img = new Image();
+      img.onload = function() { resolve(img); };
+      img.onerror = function() { i++; tryNext(); };
+      img.src = urls[i];
+    })();
+  });
+}
 
-  // 花磚 SVG 內容（已是純幾何，直接內嵌）
-  var tileSvg = _origTileNew(f.cfgKey, tileSize);
-  // 從 tileSvg 提取內部內容（去掉外層 <svg> 標籤，改用 <g> 嵌入）
-  var tileInner = tileSvg.replace(/<svg[^>]*>/, '').replace(/<\/svg>/, '');
+function _drawCard(f, cfg, topDim, colorObj, taskData, tileImg) {
+  var W = 630, H = 880, S = 2;
+  var cv = document.createElement('canvas');
+  cv.width = W * S; cv.height = H * S;
+  var ctx = cv.getContext('2d');
+  ctx.scale(S, S);
+  var SERIF = '"Noto Serif TC", "Songti TC", serif';
+  var fr = cfg.frame, accent = (f.c && f.c.accent) || fr, ink = '#3A3530';
+  var sd = SEL_DATA[topDim] || {};
+  // 先算任務文字行數，花磚大小依剩餘空間自動調整（避免 QR 與文字重疊）
+  ctx.font = '400 14px ' + SERIF;
+  var tLines = _cardWrap(ctx, taskData.task, W - 72 - 28);
+  if (tLines.length > 3) { tLines = tLines.slice(0, 3); tLines[2] = tLines[2].slice(0, -1) + '…'; }
+  var bh = 34 + tLines.length * 20 + 12;
 
-  // 處理花語 tags（估算寬度，每個中文字約 11px，padding 各 10px）
-  var tags = f.花語.slice(0, 4);
-  var tagH = 20, tagGap = 6, tagY = 350;
-  var tagWidths = tags.map(function(t){ return t.length * 11 + 20; });
-  var totalTagW = tagWidths.reduce(function(a,b){return a+b;},0) + tagGap*(tags.length-1);
-  var tagStartX = (cardW - totalTagW) / 2;
+  // 背景 + 雙層邊框
+  ctx.fillStyle = cfg.bg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = _hexA(fr, 0.55); ctx.lineWidth = 2; _cardRR(ctx, 16, 16, W - 32, H - 32, 14); ctx.stroke();
+  ctx.strokeStyle = _hexA(fr, 0.22); ctx.lineWidth = 1; _cardRR(ctx, 24, 24, W - 48, H - 48, 9); ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
 
-  var tagSvg = '';
-  var tx2 = tagStartX;
+  // 頂部小字
+  ctx.font = '400 12px ' + SERIF; ctx.fillStyle = _hexA(fr, 0.6);
+  ctx.fillText('T A I W A N   ·   花 磚 性 格 卡 牌', W / 2, 54);
+
+  // 花磚
+  var ty = 68, ts = Math.min(296, H - ty - (449 + bh)), tx = (W - ts) / 2;
+  ctx.save(); ctx.shadowColor = 'rgba(44,30,15,0.22)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4;
+  if (tileImg) { ctx.drawImage(tileImg, tx, ty, ts, ts); }
+  else { ctx.fillStyle = cfg.inner; ctx.fillRect(tx, ty, ts, ts); }
+  ctx.restore();
+
+  // 花名 + 學名
+  var y = ty + ts + 62;
+  ctx.font = '900 52px ' + SERIF; ctx.fillStyle = accent; ctx.fillText(f.name, W / 2, y);
+  y += 26; ctx.font = 'italic 16px Georgia, serif'; ctx.fillStyle = _hexA(fr, 0.75); ctx.fillText(f.latin, W / 2, y);
+
+  // 花語 tags
+  y += 18; var tags = f.花語.slice(0, 4);
+  ctx.font = '400 14px ' + SERIF;
+  var tw = tags.map(function(t) { return ctx.measureText(t).width + 24; });
+  var total = tw.reduce(function(a, b) { return a + b; }, 0) + 8 * (tags.length - 1);
+  var x = (W - total) / 2;
   tags.forEach(function(t, i) {
-    var tw = tagWidths[i];
-    tagSvg += '<rect x="'+tx2+'" y="'+tagY+'" width="'+tw+'" height="'+tagH+'" rx="3" fill="'+fr+'" fill-opacity="0.1" stroke="'+fr+'" stroke-opacity="0.3" stroke-width="0.7"/>';
-    tagSvg += '<text x="'+(tx2+tw/2)+'" y="'+(tagY+13)+'" text-anchor="middle" font-family="Noto Serif TC,serif" font-size="10" fill="'+fr+'" fill-opacity="0.8">'+t+'</text>';
-    tx2 += tw + tagGap;
+    ctx.fillStyle = _hexA(fr, 0.1); _cardRR(ctx, x, y, tw[i], 26, 4); ctx.fill();
+    ctx.strokeStyle = _hexA(fr, 0.45); ctx.lineWidth = 0.8; _cardRR(ctx, x, y, tw[i], 26, 4); ctx.stroke();
+    ctx.fillStyle = accent; ctx.fillText(t, x + tw[i] / 2, y + 18);
+    x += tw[i] + 8;
   });
 
-  // 情緒文字換行（每行約 18 個中文字）
-  var emoText = f.情緒 || '';
-  var emoLines = [];
-  var lineLen = 18;
-  for (var i = 0; i < emoText.length; i += lineLen) {
-    emoLines.push(emoText.slice(i, i + lineLen));
-  }
-  var emoSvg = emoLines.map(function(line, i){
-    return '<text x="'+(cardW/2)+'" y="'+(422+i*20)+'" text-anchor="middle" font-family="Noto Serif TC,serif" font-size="11" fill="'+fr+'" fill-opacity="0.65">'+line+'</text>';
-  }).join('');
+  // 特質
+  y += 50; ctx.font = '400 15px ' + SERIF; ctx.fillStyle = _hexA(ink, 0.7); ctx.fillText(f.trait, W / 2, y);
+  y += 14; ctx.strokeStyle = _hexA(fr, 0.25); ctx.lineWidth = 0.8;
+  ctx.beginPath(); ctx.moveTo(60, y); ctx.lineTo(W - 60, y); ctx.stroke();
 
-  // 幸運色點
-  var lcSvg = '';
-  if (f.lc && f.lc.length >= 2) {
-    var dotY = 490, dotX = cardW/2 - 28;
-    lcSvg = '<circle cx="'+dotX+'" cy="'+dotY+'" r="7" fill="'+f.lc[0]+'" opacity="0.9"/>'
-          + '<circle cx="'+(dotX+18)+'" cy="'+dotY+'" r="7" fill="'+f.lc[1]+'" opacity="0.9"/>'
-          + '<text x="'+(cardW/2+26)+'" y="'+(dotY+4)+'" text-anchor="middle" font-family="Noto Serif TC,serif" font-size="9" fill="'+fr+'" fill-opacity="0.4">幸 運 色</text>';
-  }
+  // 底色（大五）｜今日釉色
+  y += 14; var ph = 80, lx = 36, lw = 352, rx = 400, rw = W - 36 - rx;
+  ctx.fillStyle = _hexA(fr, 0.08); _cardRR(ctx, lx, y, lw, ph, 8); ctx.fill(); _cardRR(ctx, rx, y, rw, ph, 8); ctx.fill();
+  ctx.textAlign = 'left';
+  ctx.font = '400 11px ' + SERIF; ctx.fillStyle = _hexA(ink, 0.55);
+  ctx.fillText('底 色 · 你 的 天 性', lx + 14, y + 20);
+  ctx.fillText('今 日 釉 色', rx + 14, y + 20);
+  ctx.font = '700 17px ' + SERIF; ctx.fillStyle = accent;
+  ctx.fillText((B5Names[topDim] || '').replace('（', ' ').replace('）', ''), lx + 14, y + 44);
+  var cx2 = lx + 14, cy2 = y + 63;
+  (sd.color_hex || []).forEach(function(hex, i) {
+    ctx.fillStyle = hex; ctx.beginPath(); ctx.arc(cx2 + 6, cy2 - 4, 6, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.15)'; ctx.lineWidth = 0.6; ctx.stroke();
+    ctx.font = '400 13px ' + SERIF; ctx.fillStyle = _hexA(ink, 0.75);
+    var nm = (sd.color_names || [])[i] || ''; ctx.fillText(nm, cx2 + 18, cy2);
+    cx2 += 18 + ctx.measureText(nm).width + 16;
+  });
+  ctx.fillStyle = colorObj.hex; ctx.beginPath(); ctx.arc(rx + 28, y + 52, 14, 0, 6.2832); ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,0.15)'; ctx.lineWidth = 0.6; ctx.stroke();
+  ctx.font = '700 18px ' + SERIF; ctx.fillStyle = accent; ctx.fillText(colorObj.name, rx + 52, y + 58);
 
-  // PNG 圖（若有）轉 base64 並內嵌，否則用 SVG 花磚
-  function buildAndDownload(pngDataUrl) {
-    var tileContent;
-    if (pngDataUrl) {
-      tileContent = '<image href="'+pngDataUrl+'" x="'+tileX+'" y="'+tileY+'" width="'+tileSize+'" height="'+tileSize+'"/>';
+  // 今日 SEL 任務
+  y += ph + 12;
+  ctx.fillStyle = _hexA(fr, 0.12); _cardRR(ctx, lx, y, W - 72, bh, 8); ctx.fill();
+  ctx.font = '700 12px ' + SERIF; ctx.fillStyle = accent; ctx.fillText('✦  今 日 SEL 任 務', lx + 14, y + 22);
+  ctx.font = '400 14px ' + SERIF; ctx.fillStyle = ink;
+  tLines.forEach(function(ln, i) { ctx.fillText(ln, lx + 14, y + 46 + i * 20); });
+
+  // 底部：QR + 說明
+  y += bh + 14;
+  var n = QR_ROWS.length, m = 3, q = 2, qs = (n + 2 * q) * m;
+  var qy = H - 34 - qs;
+  ctx.fillStyle = '#FFFFFF'; _cardRR(ctx, lx, qy, qs, qs, 5); ctx.fill();
+  ctx.fillStyle = '#1C1C1C';
+  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+    if (QR_ROWS[r][c] === '1') ctx.fillRect(lx + (q + c) * m, qy + (q + r) * m, m, m);
+  }
+  var tx2 = lx + qs + 18;
+  ctx.font = '700 16px ' + SERIF; ctx.fillStyle = accent; ctx.fillText('掃描 QR，找到你的花磚', tx2, qy + 28);
+  ctx.font = '400 12px Georgia, serif'; ctx.fillStyle = _hexA(ink, 0.65); ctx.fillText(SITE_URL.replace('https://', ''), tx2, qy + 48);
+  ctx.font = '400 11px ' + SERIF; ctx.fillStyle = _hexA(ink, 0.5);
+  ctx.fillText('台灣花磚 × 大五人格 × SEL 情緒學習', tx2, qy + 70);
+  ctx.fillText('一面鏡子，不是一份診斷書', tx2, qy + 88);
+  return cv;
+}
+
+// 把 JPEG 包成單頁 PDF（不需要任何外部套件）
+function _jpegToPdf(jpegBytes, wPx, hPx, wMm, hMm) {
+  var wPt = wMm / 25.4 * 72, hPt = hMm / 25.4 * 72;
+  var enc = new TextEncoder(), chunks = [], offsets = [], len = 0;
+  function add(x) { var b = (typeof x === 'string') ? enc.encode(x) : x; chunks.push(b); len += b.length; }
+  add('%PDF-1.4\n');
+  function obj(n, body) { offsets[n] = len; add(n + ' 0 obj\n'); add(body); add('\nendobj\n'); }
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + wPt.toFixed(2) + ' ' + hPt.toFixed(2) + '] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+  offsets[4] = len;
+  add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + wPx + ' /Height ' + hPx + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpegBytes.length + ' >>\nstream\n');
+  add(jpegBytes); add('\nendstream\nendobj\n');
+  var content = 'q ' + wPt.toFixed(2) + ' 0 0 ' + hPt.toFixed(2) + ' 0 0 cm /Im0 Do Q';
+  obj(5, '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
+  var xref = len;
+  var xr = 'xref\n0 6\n0000000000 65535 f \n';
+  for (var i = 1; i <= 5; i++) xr += ('0000000000' + offsets[i]).slice(-10) + ' 00000 n \n';
+  add(xr + 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF');
+  var out = new Uint8Array(len), pos = 0;
+  chunks.forEach(function(c) { out.set(c, pos); pos += c.length; });
+  return new Blob([out], {type: 'application/pdf'});
+}
+
+function _saveBlob(blob, name) {
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+}
+
+function downloadCard(kind) {
+  kind = kind || 'png';
+  if (!currentResult) { alert('請先完成測驗再下載卡牌！'); return; }
+  var f = FD[currentResult], cfg = TILE_CFG[f.cfgKey];
+  var topDim = currentTopDim || (f.big5_dim || 'O');
+  var colorObj = COLOR_OPTIONS.find(function(x){ return x.id === todayColorId; }) || COLOR_OPTIONS[4];
+  var mood = getColorMood(colorObj.id);
+  var taskData = (TASKS[topDim] || TASKS.O)[mood];
+  var fontsReady = (document.fonts && document.fonts.load)
+    ? Promise.all([document.fonts.load('900 20px "Noto Serif TC"'), document.fonts.load('700 20px "Noto Serif TC"'), document.fonts.load('400 20px "Noto Serif TC"')]).catch(function(){})
+    : Promise.resolve();
+  Promise.all([_loadTileImg(f.cfgKey), fontsReady]).then(function(res) {
+    var cv = _drawCard(f, cfg, topDim, colorObj, taskData, res[0]);
+    var baseName = '花磚卡牌_' + f.name;
+    if (kind === 'pdf') {
+      var b64 = cv.toDataURL('image/jpeg', 0.95).split(',')[1];
+      var bin = atob(b64), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      _saveBlob(_jpegToPdf(bytes, cv.width, cv.height, 63, 88), baseName + '_63x88mm.pdf');
     } else {
-      tileContent = '<g transform="translate('+tileX+','+tileY+')">'+tileInner+'</g>';
+      cv.toBlob(function(blob) { _saveBlob(blob, baseName + '.png'); }, 'image/png');
     }
-
-    var svgCard = '<?xml version="1.0" encoding="UTF-8"?>'
-      + '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+cardW+'" height="'+cardH+'" viewBox="0 0 '+cardW+' '+cardH+'">'
-      + '<defs><style>@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&amp;display=swap");</style></defs>'
-      // 背景
-      + '<rect width="'+cardW+'" height="'+cardH+'" fill="'+cfg.bg+'"/>'
-      // 花磚
-      + tileContent
-      // 細邊框
-      + '<rect x="10" y="10" width="'+(cardW-20)+'" height="'+(cardH-20)+'" fill="none" stroke="'+fr+'" stroke-opacity="0.2" stroke-width="1"/>'
-      // 頂部小字
-      + '<text x="'+(cardW/2)+'" y="30" text-anchor="middle" font-family="Noto Serif TC,serif" font-size="8" fill="'+fr+'" fill-opacity="0.4" letter-spacing="2">T A I W A N  ·  花 磚 性 格 卡 牌</text>'
-      + '<line x1="40" y1="38" x2="'+(cardW-40)+'" y2="38" stroke="'+fr+'" stroke-opacity="0.12" stroke-width="0.6"/>'
-      // 花名
-      + '<text x="'+(cardW/2)+'" y="308" text-anchor="middle" font-family="Noto Serif TC,serif" font-size="32" font-weight="900" fill="'+fr+'">'+f.name+'</text>'
-      // 學名
-      + '<text x="'+(cardW/2)+'" y="326" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-style="italic" fill="'+fr+'" fill-opacity="0.45">'+f.latin+'</text>'
-      + '<line x1="50" y1="336" x2="'+(cardW-50)+'" y2="336" stroke="'+fr+'" stroke-opacity="0.15" stroke-width="0.6"/>'
-      // 花語 tags
-      + tagSvg
-      // trait
-      + '<text x="'+(cardW/2)+'" y="392" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-style="italic" fill="'+fr+'" fill-opacity="0.5">'+f.trait+'</text>'
-      + '<line x1="50" y1="402" x2="'+(cardW-50)+'" y2="402" stroke="'+fr+'" stroke-opacity="0.1" stroke-width="0.5"/>'
-      // 情緒描述
-      + emoSvg
-      // 幸運色
-      + lcSvg
-      // 底部
-      + '<line x1="40" y1="514" x2="'+(cardW-40)+'" y2="514" stroke="'+fr+'" stroke-opacity="0.1" stroke-width="0.5"/>'
-      + '<text x="'+(cardW/2)+'" y="530" text-anchor="middle" font-family="Noto Serif TC,serif" font-size="8" fill="'+fr+'" fill-opacity="0.28">台灣花磚 × SEL 情緒教育  ·  Taiwan Encaustic Tile</text>'
-      + '</svg>';
-
-    var blob = new Blob([svgCard], {type: 'image/svg+xml;charset=utf-8'});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = '花磚卡牌_' + f.name + '.svg';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-  }
-
-  // 若有 PNG 圖，fetch 後轉 base64 內嵌；否則直接用 SVG 花磚
-  var pngFile = TILE_IMGS[f.cfgKey];
-  if (pngFile) {
-    fetch(encodeURI('tiles/' + pngFile))
-      .then(function(r){ if (!r.ok) throw new Error('no tiles'); return r.blob(); })
-      .catch(function(){ return fetch(encodeURI(pngFile)).then(function(r){ return r.blob(); }); })
-      .then(function(blob){ return blob; })
-      .then(function(blob){
-        var reader = new FileReader();
-        reader.onload = function(e){ buildAndDownload(e.target.result); };
-        reader.readAsDataURL(blob);
-      })
-      .catch(function(){ buildAndDownload(null); });
-  } else {
-    buildAndDownload(null);
-  }
+  });
 }
 
 buildCollection();
