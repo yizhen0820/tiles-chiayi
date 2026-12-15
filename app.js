@@ -1905,6 +1905,18 @@ function _drawCard(f, cfg, topDim, colorObj, taskData, tileImg, compat, scale) {
 
 function _saveBlob(blob, name) {
   var url = URL.createObjectURL(blob);
+  var ua = navigator.userAgent || '';
+  var mobile = /iPhone|iPad|iPod|Android|Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(ua));
+  if (mobile) {
+    var old = document.getElementById('save-overlay'); if (old) old.remove();
+    var ov = document.createElement('div'); ov.id = 'save-overlay';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(28,24,20,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow:auto;';
+    ov.innerHTML = '<div style="color:#fff;font-size:15px;letter-spacing:2px;line-height:1.9;text-align:center;margin-bottom:14px;">長按下方圖片 → 選「加入照片」或「儲存圖片」</div>'
+      + '<img src="' + url + '" alt="' + name + '" style="max-width:100%;max-height:68vh;box-shadow:0 8px 30px rgba(0,0,0,.5);">'
+      + '<button style="margin-top:18px;padding:12px 32px;background:#9E6B7A;color:#fff;border:none;font-family:inherit;font-size:14px;letter-spacing:4px;" onclick="document.getElementById(\'save-overlay\').remove()">關 閉</button>';
+    document.body.appendChild(ov);
+    return;
+  }
   var a = document.createElement('a');
   a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);

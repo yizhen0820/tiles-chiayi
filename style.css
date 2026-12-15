@@ -577,3 +577,10 @@ footer .footer-logo{font-size:16px;margin:0 14px 6px 0;display:inline-block;}
   .psy-grid{grid-template-columns:1fr;}
   .b5-cell{flex-basis:100%;}
 }
+/* ===== v5 ===== */
+.quiz-disc{max-width:none;margin:0 0 24px;}
+.b5-panel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--rule);justify-content:stretch;}
+.b5-cell{flex:none;border:1px solid var(--rule);background:transparent;padding:22px 10px;overflow:hidden;}
+.b5-cell > *{max-width:100%;}
+@media(max-width:880px){.b5-panel{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:560px){.b5-panel{grid-template-columns:repeat(2,minmax(0,1fr));}.b5-cell{padding:18px 8px;}}
