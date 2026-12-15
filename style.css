@@ -609,3 +609,7 @@ h1,h2,h3,.sec-title,.q-main-t,.cc-t,.tl-title{text-wrap:balance;}
 /* ===== v9 ===== */
 .psy .cult-cell{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;}
 .psy .cc-b,.psy .cc-t{text-align:left;}
+
+/* ===== v11 ===== */
+.tc-tags.tight{flex-wrap:nowrap;gap:2px;}
+.tc-tags.tight .tc-tag{letter-spacing:0;padding:2px 4px;white-space:nowrap;}

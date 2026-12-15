@@ -1638,7 +1638,7 @@ function buildCollection() {
     div.innerHTML = tileNew(f.cfgKey, 120) +
       '<div class="tc-name">' + f.name + '</div>' +
       '<div class="tc-latin">' + f.latin + '</div>' +
-      '<div class="tc-tags">' + f.花語.slice(0,2).map(function(w){
+      '<div class="tc-tags' + (f.花語.slice(0,2).join('').length > 9 ? ' tight' : '') + '">' + f.花語.slice(0,2).map(function(w){
         return '<span class="tc-tag" style="color:'+(f.c.accent||f.c.frame)+';border-color:'+(f.c.accent||f.c.frame)+'">'+w+'</span>';
       }).join('') + '</div>';
     div.onclick = function() { openLB(k); };
