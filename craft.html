@@ -11,7 +11,7 @@
 <body>
 
 <nav>
-  <a class="nav-logo" href="index.html">Taiwan Tiles</a>
+  <a class="nav-logo" href="index.html">Taiwan Tiles</a><button class="nav-toggle" type="button" aria-expanded="false" aria-label="開啟選單"><span>☰</span> 選 單</button>
   <div class="nav-links">
     <a href="culture.html">文 化</a>
     <a href="history.html">歷 史</a>
@@ -31,7 +31,7 @@
   <div class="section-inner">
     <div class="sec-eye">C R A F T &nbsp;·&nbsp; 燒 製 的 六 個 步 驟</div>
     <h2 class="sec-title">一塊花磚是怎麼誕生的？</h2>
-    <p class="sec-desc">從一把土到一塊磚，至少需要兩次入窯、六道工序，以及師傅數十年的手感記憶。</p>
+    <p class="sec-desc">從一把土到一塊磚，需要壓製成坯、上釉彩繪與高溫燒成等工序；實際流程依廠牌與產品而有所不同。</p>
     <div class="craft-steps fade-in">
       <div class="craft-step">
         <div class="craft-step-num">Step 01</div>
@@ -42,8 +42,8 @@
             <path d="M15 22 Q22 18 29 22" stroke="#C9A0B0" stroke-width="1" fill="none"/>
           </svg>
         </div>
-        <div class="craft-step-title">製 坯</div>
-        <div class="craft-step-body">以高嶺土、長石、石英依比例混合，加水揉製成可塑坯料，壓入木模成形，邊長15×15公分。</div>
+        <div class="craft-step-title">壓 製 成 坯</div>
+        <div class="craft-step-body">將乾燥的黏土粉末，以機器高壓壓製成坯（乾式壓製），表面同時壓出浮雕輪廓。常見為約6吋（約15公分）的方磚。</div>
       </div>
       <div class="craft-step">
         <div class="craft-step-num">Step 02</div>
@@ -55,7 +55,7 @@
           </svg>
         </div>
         <div class="craft-step-title">乾 燥</div>
-        <div class="craft-step-body">坯體置於陰涼通風處自然乾燥，讓水分緩慢蒸發，避免因乾燥不均導致開裂，通常需要三至七天。</div>
+        <div class="craft-step-body">壓製好的坯體需要充分乾燥，避免入窯時因水分殘留而開裂。</div>
       </div>
       <div class="craft-step">
         <div class="craft-step-num">Step 03</div>
@@ -67,9 +67,8 @@
             <circle cx="22" cy="28" r="3" fill="#E89870" opacity="0.6"/>
           </svg>
         </div>
-        <div class="craft-step-title">素 燒</div>
-        <div class="craft-step-temp">900 °C</div>
-        <div class="craft-step-body">第一次入窯，攝氏900度燒製約八小時，使坯體硬化定型，形成多孔結構，便於後續釉藥吸附。</div>
+        <div class="craft-step-title">素 燒（視產品）</div>
+                <div class="craft-step-body">部分產品會先入窯燒成素坯，使坯體硬化定型，再進行施釉；是否素燒依廠牌與產品而異。</div>
       </div>
       <div class="craft-step">
         <div class="craft-step-num">Step 04</div>
@@ -81,8 +80,8 @@
             <path d="M22 22 Q26 18 30 22" stroke="#C9A0D0" stroke-width="1.2" fill="none"/>
           </svg>
         </div>
-        <div class="craft-step-title">施 釉</div>
-        <div class="craft-step-body">以毛筆或噴塗方式將彩色釉藥塗覆於磚面，含氧化物的礦物釉料決定燒後色彩，最難控制的深紅色需含氧化鐵。</div>
+        <div class="craft-step-title">填 釉</div>
+        <div class="craft-step-body">沿著浮雕輪廓，以人工將不同顏色的釉藥填入各個區塊；釉藥中的金屬氧化物，決定燒成後的色彩。</div>
       </div>
       <div class="craft-step">
         <div class="craft-step-num">Step 05</div>
@@ -93,8 +92,8 @@
             <path d="M20 14 Q22 12 24 14" stroke="#E89050" stroke-width="1.2" fill="none"/>
           </svg>
         </div>
-        <div class="craft-step-title">描 繪</div>
-        <div class="craft-step-body">師傅以細毛筆在施釉後的磚面手工描繪花卉細節，勾勒花瓣邊線、葉脈、莖幹，每筆都是數十年功力的積累。</div>
+        <div class="craft-step-title">彩 繪 ／ 轉 印</div>
+        <div class="craft-step-body">除了浮雕填釉，也有以手繪或轉印方式表現花卉的細節與漸層，因此同一款式的磚面會略有不同。</div>
       </div>
       <div class="craft-step">
         <div class="craft-step-num">Step 06</div>
@@ -107,32 +106,21 @@
           </svg>
         </div>
         <div class="craft-step-title">高 溫 燒 製</div>
-        <div class="craft-step-temp">1200 °C</div>
-        <div class="craft-step-body">第二次入窯，攝氏1200度長時間燒製，釉料熔融與坯體結合，冷卻後形成晶瑩透亮、永不褪色的釉面。</div>
+        <div class="craft-step-temp">約 1000–1200 °C</div>
+        <div class="craft-step-body">入窯以約1000至1200°C的高溫燒成（溫度依釉藥與產品而異），釉料熔融與坯體結合，冷卻後形成光亮耐久的釉面。</div>
       </div>
     </div>
 
     <!-- Quote Wall -->
     <div style="margin-top:48px;">
-      <div class="sec-eye" style="margin-bottom:20px;">V O I C E S &nbsp;·&nbsp; 師 傅 說</div>
+      <div class="sec-eye" style="margin-bottom:20px;">D I D &nbsp; Y O U &nbsp; K N O W &nbsp;·&nbsp; 你 知 道 嗎</div>
       <div class="quote-wall fade-in">
-        <div class="qwall-item">
-          <div class="qwall-sym">"</div>
-          <div class="qwall-text">一塊磚燒好，可能要十次失敗。但那一次成功，我覺得是老天爺也點頭了。</div>
-          <div class="qwall-src">— 嘉義老磚師 · 1997</div>
-        </div>
-        <div class="qwall-item">
-          <div class="qwall-sym">"</div>
-          <div class="qwall-text">深紅色的釉最難。那個顏色一進窯，我就知道今天會不會成功——但我不說，我等它出來。</div>
-          <div class="qwall-src">— 台南製磚工匠 · 2003</div>
-        </div>
-        <div class="qwall-item">
-          <div class="qwall-sym">"</div>
-          <div class="qwall-text">客人訂磚的時候，我會問他家裡有幾口人、住在哪個方位。磚的花要配人，不是配牆。</div>
-          <div class="qwall-src">— 鹿港磚師傅 · 1989</div>
-        </div>
+        <div class="qwall-item"><div class="qwall-sym">1915–1935</div><div class="qwall-text">花磚在台灣的流行期只有約二十年，之後風潮逐漸結束。</div><div class="qwall-src">— 整理自文化部國家文化記憶庫等資料</div></div>
+        <div class="qwall-item"><div class="qwall-sym">90%+</div><div class="qwall-text">台灣的花磚絕大多數由日本進口，淡路島的「淡陶社」等廠牌常在磚背留下印記。</div><div class="qwall-src">— 整理自學術論文與媒體報導</div></div>
+        <div class="qwall-item"><div class="qwall-sym">高處</div><div class="qwall-text">花磚價格昂貴，多貼在屋脊、牆堵、門樓等醒目的位置，是屋主展現財力的象徵。</div><div class="qwall-src">— 整理自媒體報導與研究者訪談</div></div>
       </div>
     </div>
+</div>
   </div>
 </div>
 

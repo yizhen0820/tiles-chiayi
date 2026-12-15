@@ -11,7 +11,7 @@
 <body>
 
 <nav>
-  <a class="nav-logo" href="index.html">Taiwan Tiles</a>
+  <a class="nav-logo" href="index.html">Taiwan Tiles</a><button class="nav-toggle" type="button" aria-expanded="false" aria-label="開啟選單"><span>☰</span> 選 單</button>
   <div class="nav-links">
     <a href="culture.html">文 化</a>
     <a href="history.html">歷 史</a>
@@ -69,6 +69,7 @@
           <div class="q-ctx" id="q-ctx"></div>
           <div class="q-question" id="q-text"></div>
           <div class="opts-grid" id="q-opts"></div>
+          <button class="q-back" id="q-back" type="button" onclick="prevQ()" style="visibility:hidden">← 上 一 題</button>
         </div>
       </div>
 
@@ -149,7 +150,8 @@
           <div class="rsec"><div class="rsec-title" id="rt5">幸 運 色</div><div class="lucky-row" id="r-lucky"></div></div>
           <div class="rsec"><div class="rsec-title" id="rt6">與 你 相 配 的 花 磚</div><div class="compat-row" id="r-compat"></div></div>
 
-          <button class="ttb-wall-btn" onclick="goToWall()">❀ &nbsp; 把 今 天 加 入 我 的 花 磚 牆</button>
+          <button class="ttb-wall-btn" id="wall-add-btn" onclick="goToWall()">❀ &nbsp; 把 今 天 加 入 我 的 花 磚 牆</button>
+          <a id="wall-add-link" href="wall.html" target="_blank" rel="noopener" class="wall-add-link" style="display:none">前 往 我 的 花 磚 牆（開 新 分 頁，結 果 保 留 在 這 裡）→</a>
           <button class="retry-btn" onclick="restartQuiz()">↺ &nbsp; 再 測 一 次</button>
           <button class="dl-card-btn" style="background:transparent;color:var(--rose);border:1px solid var(--rose);" onclick="downloadShare()">↓ &nbsp; 下 載 分 享 圖 （ 限 動 尺 寸 ）</button>
           <button class="dl-card-btn" onclick="downloadCard()">↓ &nbsp; 下 載 我 的 花 磚 卡 牌</button>
