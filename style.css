@@ -584,3 +584,16 @@ footer .footer-logo{font-size:16px;margin:0 14px 6px 0;display:inline-block;}
 .b5-cell > *{max-width:100%;}
 @media(max-width:880px){.b5-panel{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:560px){.b5-panel{grid-template-columns:repeat(2,minmax(0,1fr));}.b5-cell{padding:18px 8px;}}
+/* ===== v7 ===== */
+.sel-color-row{display:block;}
+.sel-color-item{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.sel-color-chip{flex:0 0 76px;}
+.sel-color-meaning{flex:1;min-width:0;margin-left:0;opacity:.9;color:var(--ink);}
+.sel-color-name{opacity:.9;}
+/* 斷行 */
+body{line-break:strict;}
+p,.cc-b,.sec-desc,.q-body,.lb-sbody,.rsec-body,.tl-body,.loc-desc,.sel-trigger-tip,.emo-body,.db-text,.sel-reg-body,.qwall-text,.craft-step-body,.hero-desc,.mg-win p{text-wrap:pretty;}
+.sec-desc,.q-body,.sel-trigger-intro,.sel-radar-desc,.sel-reg-intro,.sel-color-desc,.sel-color-meaning,.sel-trigger-tip,.cc-b,.loc-desc,.craft-step-body,.tl-body,.qwall-text,.db-text,.emo-body,.sel-reg-body,.he-d,.b5-cell div{text-wrap:balance;}
+h1,h2,h3,.sec-title,.q-main-t,.cc-t,.tl-title{text-wrap:balance;}
+.sel-trigger-intro,.sel-radar-desc,.sel-reg-intro{opacity:.9;color:var(--ink);}
+.b5-cell{display:flex;flex-direction:column;align-items:center;}

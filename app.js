@@ -740,7 +740,7 @@ var FD = {
     象徵:'梅花在眾花凋零的嚴冬開放，是毅力與先見的象徵。「梅花，梅花滿天下，越冷它越開花」——寒冷不是阻礙，而是它開放的條件。',
     典故:'梅花在寒冬綻放，與蘭、竹、菊並稱「四君子」，象徵堅毅與高潔。「梅」亦與「眉」「媒」諧音，在傳統圖案中常寓意喜上眉梢，是民間喜愛的吉祥題材。',
     情緒:'你的情緒是「深沉蘊積型」。表面上你顯得冷靜，但內心有一套複雜而細膩的情感世界，一旦信任了某人，你的情感深度會讓對方驚訝。',
-    幸運色:'淡紫與皓白',lc:['#D8CAEC','#4A2870'],相配:['菊花','水仙'],trait:'孤高 · 堅貞 · 先知先覺',
+    幸運色:'淡紫與皓白',lc:['#D8CAEC','#F8F6FF'],相配:['菊花','水仙'],trait:'孤高 · 堅貞 · 先知先覺',
     big5_dim:'C',big5_body:'你有很強的原則與標準，不輕易妥協，對自己和他人都有很高的期待，獨立思考是你最大的特質。'},
   orchid:{name:'蘭花',latin:'Cymbidium sinense',category:'flower',cfgKey:'orchid',
     c:{bg:'#EEF9F4',inner_bg:'#D8F0E4',frame:'#307858',frame_light:'#70B898',petal:'#90CCB0',center:'#3A9E6E',accent:'#1A5E3C',stroke:'#307858',leaf:'#206040'},
@@ -837,7 +837,7 @@ var FD = {
     象徵:'梅花鹿是台灣的特有亞種，在台灣原住民族文化中也具有重要地位。花磚上的梅花鹿象徵溫柔、優雅與與大自然的和諧共處。',
     典故:'鹿與「祿」同音，在傳統吉祥圖案中象徵俸祿與福氣，常與鶴、松等圖案搭配。梅花鹿也是台灣原生的動物，身上的斑點像盛開的梅花而得名。',
     情緒:'你的情緒是「溫柔敏感型」。你對環境的感知很細膩，容易被周圍的氣氛影響，看起來溫和安靜，但其實內心有著細膩的感受。',
-    幸運色:'暖棕與金',lc:['#D4A870','#804020'],相配:['向日葵','桂花'],trait:'溫柔 · 靈動 · 瑞氣祥和',
+    幸運色:'暖棕與金',lc:['#8A5A2B','#D9A441'],相配:['向日葵','桂花'],trait:'溫柔 · 靈動 · 瑞氣祥和',
     big5_dim:'A',big5_body:'你對自然、動物、人際關係充滿溫柔的愛，善於感知他人的情緒，在社交中以溫暖和包容贏得信任。'},
   // Combined tiles
   rose_crane:{name:'玫瑰·仙鶴',latin:'Rosa & Grus japonensis',category:'combined',cfgKey:'rose_crane',
@@ -1061,7 +1061,7 @@ var TASKS = {
   },
   N: {
     warm: {task:'今天在說任何重要的話或做任何重要的決定之前，先深呼吸三次，等情緒降溫5%再開口。', why:'高情感敏感度在高能量時最需要「暫停鍵」。今天的任務不是壓制情緒，是讓它流動慢一點點。'},
-    cool: {task:'今天用一句話精確說出你現在的情緒——不是「還好」「不太好」，而是具體的情緒詞：委屈、疲倦、期待、失落……可以說給自己聽，也可以說給信任的人。', why:'情緒命名是SEL最核心的自我覺察練習。研究顯示，精確命名情緒能降低25%的情緒強度。今天的你清醒，最適合做這個練習。'},
+    cool: {task:'今天用一句話精確說出你現在的情緒——不是「還好」「不太好」，而是具體的情緒詞：委屈、疲倦、期待、失落……可以說給自己聽，也可以說給信任的人。', why:'情緒命名是SEL最核心的自我覺察練習。一般認為，精確命名情緒能降低25%的情緒強度。今天的你清醒，最適合做這個練習。'},
     deep: {task:'今天做5-4-3-2-1接地練習：說出5個你看見的東西、4個你摸到的、3個你聽到的、2個你聞到的、1個你嚐到的。', why:'當情緒太深、太滿，把注意力拉回感官是最快的「情緒緊急煞車」。你不需要解決任何事，只需要回到當下這一秒。'},
     soft: {task:'今天睡前花5分鐘，把今天所有的情緒都寫下來，然後在每個情緒旁邊寫：「謝謝你告訴我___」。', why:'把情緒視為訊息而不是敵人，是高感受力人格最重要的SEL轉化。這個練習讓你從「情緒受害者」變成「情緒偵探」。'}
   }
@@ -1190,7 +1190,7 @@ var SEL_DATA = {
     color_names: ['靛藍','薰衣草紫'],
     color_hex: ['#4050A8','#C0A0D8'],
     color_meanings: ['靛藍象徵直覺、創造與深層思維，能刺激大腦的探索欲望，與你對未知事物的高度開放性共鳴。','薰衣草紫代表夢想力與敏感度，幫助整合感性與理性，讓想像力不失方向。'],
-    color_psych: '色彩研究顯示，高開放性的人對藍紫色系有特別強烈的情感共鳴——這類色彩能同時啟動「探索」與「沉澱」兩種心理狀態，正是你在面對新事物時最自然的內在節奏。',
+    color_psych: '色彩一般認為，高開放性的人對藍紫色系有特別強烈的情感共鳴——這類色彩能同時啟動「探索」與「沉澱」兩種心理狀態，正是你在面對新事物時最自然的內在節奏。',
     triggers: [
       {situation:'面對枯燥重複的任務',emotion:'煩悶 · 低度焦慮',speed:2,tip:'你的情緒反應較慢但持久。可嘗試在任務中加入微小的變化或美感元素，幫助重新找回投入感。'},
       {situation:'遇見一個充滿創意的人或想法',emotion:'興奮 · 靈感湧現',speed:5,tip:'情緒升溫非常快。這是你的「充電模式」，充分擁抱它，同時注意不要因過度興奮而跳過執行步驟。'},
@@ -1215,7 +1215,7 @@ var SEL_DATA = {
     color_names: ['深藍灰','霧白'],
     color_hex: ['#607080','#F0F0F5'],
     color_meanings: ['深藍灰代表秩序、穩定與深度思考，讓空間感覺可靠而有結構，呼應你對計劃與系統的天然傾向。','霧白象徵清晰、純粹與未受干擾的思維空間，幫助你在複雜情境中保持頭腦清醒。'],
-    color_psych: '研究發現高盡責性的人偏好低飽和度、高明度的色彩——這類色彩能降低環境噪音感，讓大腦專注在目標上。過度鮮豔的色彩環境反而會讓你感到焦慮或分心。',
+    color_psych: '一般認為高盡責性的人偏好低飽和度、高明度的色彩——這類色彩能降低環境噪音感，讓大腦專注在目標上。過度鮮豔的色彩環境反而會讓你感到焦慮或分心。',
     triggers: [
       {situation:'計畫被臨時打亂',emotion:'焦慮 · 挫折',speed:4,tip:'情緒反應偏快且強。在情境發生的前30秒深呼吸，提醒自己「計劃是為了目標，不是目標本身」，能有效降低焦慮峰值。'},
       {situation:'完成一項困難的長期任務',emotion:'深度滿足 · 自我肯定',speed:2,tip:'你的正向情緒反應較慢，但品質很高。不要跳過這個「停下來感受成就」的時刻——它是你重要的情緒補給站。'},
@@ -1240,7 +1240,7 @@ var SEL_DATA = {
     color_names: ['珊瑚紅','暖橙'],
     color_hex: ['#D05060','#E09050'],
     color_meanings: ['珊瑚紅結合了紅色的熱情與橙色的親切感，能提升社交能量與自信，與你在人群中的自然活力共鳴。','暖橙代表溫暖、樂觀與連結感，刺激社交驅動力，讓你在互動中感到充電而非消耗。'],
-    color_psych: '色彩心理學研究顯示，外向型人格對暖色系有顯著的正向情緒激活效果——暖紅橙色能提升多巴胺分泌，強化你在社交場合中的「在場感」與活力輸出。',
+    color_psych: '色彩心理學一般認為，外向型人格對暖色系有顯著的正向情緒激活效果——暖紅橙色能提升多巴胺分泌，強化你在社交場合中的「在場感」與活力輸出。',
     triggers: [
       {situation:'長時間獨處或缺乏社交互動',emotion:'無聊 · 焦躁 · 情緒低落',speed:4,tip:'你的情緒能量來自外界。情緒下降時主動安排一個小型社交活動，哪怕只是打個電話，都能快速充電。'},
       {situation:'站上台前或成為焦點',emotion:'興奮 · 能量高漲',speed:5,tip:'你的情緒反應極快且強烈。學習在高能量狀態下留意身旁的人——「發光」的同時，確保不蓋過他人的聲音。'},
@@ -1306,7 +1306,7 @@ var SEL_DATA = {
     sel_note: '你的自我覺察能力是五個維度中最突出的——你對自己情緒的感知幾乎是即時的。挑戰在於自我管理：感受到了情緒之後，如何讓它成為資訊而不是控制者。',
     reg_intro: '高情感敏感度是禮物，也是挑戰。你的感受比大多數人更豐富、更細膩，以下建議幫助你讓這份敏感成為優勢，而不是負擔：',
     regs: [
-      {title:'情緒命名法',body:'當情緒升起時，嘗試精確地為它命名：不只說「我不舒服」，而是說「我感到__（失落/委屈/焦慮/嫉妒）」。研究顯示光是精確命名情緒，就能降低25%的情緒強度。'},
+      {title:'情緒命名法',body:'當情緒升起時，嘗試精確地為它命名：不只說「我不舒服」，而是說「我感到__（失落/委屈/焦慮/嫉妒）」。一般認為光是精確命名情緒，就能降低25%的情緒強度。'},
       {title:'5-4-3-2-1 接地練習',body:'情緒過強時：說出5個看到的東西、4個摸到的、3個聽到的、2個聞到的、1個嚐到的。把注意力拉回當下感官，能快速中斷情緒反芻迴圈。'},
       {title:'「情緒是訊息」重框',body:'把每一次情緒反應視為身體在告訴你某件重要的事。問自己：「這個情緒在提醒我什麼需求沒有被滿足？」從「情緒受害者」轉換為「情緒偵探」。'}
     ]
@@ -1331,11 +1331,11 @@ function renderSEL(topDim, accentColor) {
     var FD_key = B5Flowers[topDim][0];
     var lc = sd.color_hex || FD[FD_key].lc;
     colorRow.innerHTML = lc.map(function(hex, i) {
-      return '<div class="sel-color-chip">'
+      return '<div class="sel-color-item"><div class="sel-color-chip">'
         + '<div class="sel-color-swatch" style="background:'+hex+'"></div>'
         + '<div class="sel-color-name">'+sd.color_names[i]+'</div>'
         + '</div>'
-        + '<div class="sel-color-meaning">'+sd.color_meanings[i]+'</div>';
+        + '<div class="sel-color-meaning">'+sd.color_meanings[i]+'</div></div>';
     }).join('');
   }
   if (colorDesc) colorDesc.textContent = sd.color_psych;
@@ -1398,6 +1398,7 @@ function renderSEL(topDim, accentColor) {
 }
 
 function showResult() {
+  var R = window.__restore; window.__restore = null;
   var topDim = 'O', topVal = -1;
   ['O','C','E','A','N'].forEach(function(d){ if((qScore[d]||0)>topVal){topVal=qScore[d]||0;topDim=d;} });
   // 結合今日色彩情緒與Big5維度，從26種花磚中選出最符合的一種
@@ -1415,10 +1416,13 @@ function showResult() {
     var pool = [best].concat(extra);
     best = pool[Math.floor(Math.random() * pool.length)];
   }
+  if (R) { best = R.best; topDim = R.topDim; }
   currentResult = best;
   currentTopDim = topDim;
+  try { sessionStorage.setItem('tile_last_result', JSON.stringify({best:best, topDim:topDim, color:todayColorId})); } catch(e){}
   var f = FD[best], cfgKey = f.cfgKey, c = f.c;
   switchScreen('qs-quiz', 'qs-result');
+  var _c0 = document.getElementById('qs-color'); if (_c0) _c0.classList.remove('active');
   scrollToQuiz();
 
   // Tile + basics
@@ -2305,4 +2309,17 @@ document.querySelectorAll('.fade-in,.tl-item').forEach(function(el){io.observe(e
 document.addEventListener('DOMContentLoaded',function(){
   var t=document.querySelector('.nav-toggle'), n=document.querySelector('nav');
   if(t&&n){ t.addEventListener('click',function(){ var o=n.classList.toggle('open'); t.setAttribute('aria-expanded',o?'true':'false'); t.querySelector('span').textContent=o?'✕':'☰'; }); }
+});
+
+/* 從花磚牆回到剛才的結果 */
+document.addEventListener('DOMContentLoaded',function(){
+  var raw=null; try{ raw=sessionStorage.getItem('tile_last_result'); }catch(e){}
+  if(location.hash==='#result' && raw && document.getElementById('qs-result')){
+    try{ var r=JSON.parse(raw); todayColorId=r.color; window.__restore=r; showResult();
+      var b=document.getElementById('wall-add-btn'); if(b){ b.innerHTML='✓ &nbsp; 已 加 入 今 天 的 花 磚 牆'; b.disabled=true; b.style.opacity='.7'; }
+      var l=document.getElementById('wall-add-link'); if(l) l.style.display='block';
+    }catch(e){}
+  }
+  var back=document.getElementById('back-to-result');
+  if(back && raw) back.style.display='block';
 });
