@@ -605,3 +605,7 @@ h1,h2,h3,.sec-title,.q-main-t,.cc-t,.tl-title{text-wrap:balance;}
 .big5-desc-v{max-width:11em;margin-left:auto;margin-right:auto;text-wrap:balance;}
 .tc-latin{white-space:nowrap;font-size:11px;}
 .psy .cc-b{text-wrap:wrap;}
+
+/* ===== v9 ===== */
+.psy .cult-cell{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;}
+.psy .cc-b,.psy .cc-t{text-align:left;}

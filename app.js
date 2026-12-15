@@ -1397,6 +1397,23 @@ function renderSEL(topDim, accentColor) {
   }
 }
 
+function _hueName(hex) {
+  var h = hex.replace('#',''), r = parseInt(h.substr(0,2),16)/255, g = parseInt(h.substr(2,2),16)/255, b = parseInt(h.substr(4,2),16)/255;
+  var mx = Math.max(r,g,b), mn = Math.min(r,g,b), l = (mx+mn)/2, d = mx-mn, s = d===0 ? 0 : d/(1-Math.abs(2*l-1)), hh = 0;
+  if (d) { if (mx===r) hh = ((g-b)/d)%6; else if (mx===g) hh = (b-r)/d+2; else hh = (r-g)/d+4; hh = (hh*60+360)%360; }
+  var n;
+  if (d < 0.05) n = l > 0.85 ? '白' : (l < 0.3 ? '黑' : '灰');
+  else if (hh < 15 || hh >= 345) n = l > 0.7 ? '粉' : '紅';
+  else if (hh < 40) n = l < 0.5 ? '棕' : '橙';
+  else if (hh < 65) n = '黃';
+  else if (hh < 165) n = '綠';
+  else if (hh < 200) n = '青';
+  else if (hh < 255) n = '藍';
+  else if (hh < 300) n = '紫';
+  else n = l > 0.65 ? '粉' : '紫紅';
+  var pre = (d >= 0.05 && l > 0.78) ? '淡' : (l < 0.3 ? '深' : (s < 0.35 && l <= 0.78 ? '柔' : ''));
+  return pre + n;
+}
 function showResult() {
   var R = window.__restore; window.__restore = null;
   var topDim = 'O', topVal = -1;
@@ -1460,7 +1477,7 @@ function showResult() {
     var _rgb = function(h){h=h.replace('#','');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16);});};
     var _m = _rgb(_mixHex), _best = null, _bd = 1e9;
     COLOR_OPTIONS.forEach(function(o){ var r=_rgb(o.hex), d=Math.pow(r[0]-_m[0],2)+Math.pow(r[1]-_m[1],2)+Math.pow(r[2]-_m[2],2); if(d<_bd){_bd=d;_best=o;} });
-    var _mixName = _best ? _best.name : '';
+    var _mixName = _hueName(_mixHex);
     dbColors.innerHTML =
       '<div class="db-c"><div class="db-c-swatch" style="background:'+f.lc[0]+'"></div><div class="db-c-lbl">你的底色<br>'+_baseName+'</div></div>'
       + '<div class="db-arrow">×</div>'
