@@ -829,7 +829,7 @@ var FD = {
     象徵:'蝴蝶是台灣最豐富的自然資源之一，台灣有「蝴蝶王國」的美稱。花磚上的蝴蝶圖案代表靈魂的自由與蛻變。',
     典故:'蝴蝶的「蝶」與「耋」（高壽之意）同音，在傳統圖案中常寓意長壽；成雙的蝴蝶也象徵美滿的姻緣。蝶翼的繽紛色彩，很適合用花磚的彩釉表現。',
     情緒:'你的情緒是「靈動轉換型」。你的情感很豐富，也很容易轉換，你可以在不同的情緒狀態間自如切換，如蝴蝶翩翩起舞。',
-    幸運色:'玫紫與翠',lc:['#B06090','#3A7040'],相配:['紫藤','茉莉花'],trait:'蛻變 · 自由 · 翩翩',
+    幸運色:'玫紫與翠綠',lc:['#B06090','#3A7040'],相配:['紫藤','茉莉花'],trait:'蛻變 · 自由 · 翩翩',
     big5_dim:'O',big5_body:'你對美感和變化有強烈的感受力，喜歡在不同的情境中探索，對固定的模式感到受限，需要流動的空間。'},
   deer:{name:'梅花鹿',latin:'Cervus nippon taiouanus',category:'animal',cfgKey:'deer',
     c:{bg:'#FDF8F0',inner_bg:'#F0E4D0',frame:'#906030',frame_light:'#C09060',petal:'#D4A870',center:'#B07840',accent:'#804020',stroke:'#906030',leaf:'#4A7030'},
@@ -1455,12 +1455,18 @@ function showResult() {
   var dbColors = document.getElementById('db-colors');
   var dbText   = document.getElementById('db-text');
   if (dbColors) {
+    var _mixHex = mixColors(f.lc[0],colorObj.hex);
+    var _baseName = (f.幸運色 || '').split('與')[0];
+    var _rgb = function(h){h=h.replace('#','');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16);});};
+    var _m = _rgb(_mixHex), _best = null, _bd = 1e9;
+    COLOR_OPTIONS.forEach(function(o){ var r=_rgb(o.hex), d=Math.pow(r[0]-_m[0],2)+Math.pow(r[1]-_m[1],2)+Math.pow(r[2]-_m[2],2); if(d<_bd){_bd=d;_best=o;} });
+    var _mixName = _best ? _best.name : '';
     dbColors.innerHTML =
-      '<div class="db-c"><div class="db-c-swatch" style="background:'+f.lc[0]+'"></div><div class="db-c-lbl">你的底色</div></div>'
+      '<div class="db-c"><div class="db-c-swatch" style="background:'+f.lc[0]+'"></div><div class="db-c-lbl">你的底色<br>'+_baseName+'</div></div>'
       + '<div class="db-arrow">×</div>'
       + '<div class="db-c"><div class="db-c-swatch" style="background:'+colorObj.hex+'"></div><div class="db-c-lbl">今日釉色<br>'+colorObj.name+'</div></div>'
       + '<div class="db-arrow">=</div>'
-      + '<div class="db-c"><div class="db-c-swatch" style="background:'+mixColors(f.lc[0],colorObj.hex)+'"></div><div class="db-c-lbl">今天的你</div></div>';
+      + '<div class="db-c"><div class="db-c-swatch" style="background:'+mixColors(f.lc[0],colorObj.hex)+'"></div><div class="db-c-lbl">今天的你<br>'+_mixName+'</div></div>';
   }
   if (dbText) dbText.textContent = bridgeMsg;
 

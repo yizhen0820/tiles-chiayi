@@ -597,3 +597,11 @@ p,.cc-b,.sec-desc,.q-body,.lb-sbody,.rsec-body,.tl-body,.loc-desc,.sel-trigger-t
 h1,h2,h3,.sec-title,.q-main-t,.cc-t,.tl-title{text-wrap:balance;}
 .sel-trigger-intro,.sel-radar-desc,.sel-reg-intro{opacity:.9;color:var(--ink);}
 .b5-cell{display:flex;flex-direction:column;align-items:center;}
+
+/* ===== v8 ===== */
+.manual{text-wrap:wrap;max-width:none;text-align:left;}
+.cg-intro.manual{margin-left:0;}
+@media(max-width:700px){.dbr{display:none;}}
+.big5-desc-v{max-width:11em;margin-left:auto;margin-right:auto;text-wrap:balance;}
+.tc-latin{white-space:nowrap;font-size:11px;}
+.psy .cc-b{text-wrap:wrap;}

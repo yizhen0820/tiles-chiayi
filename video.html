@@ -30,7 +30,7 @@
   <div class="section-inner">
     <div class="sec-eye">T I L E &nbsp; A N I M A T I O N &nbsp;·&nbsp; 花 磚 動 畫</div>
     <h2 class="sec-title">花磚動起來</h2>
-    <p class="sec-desc">讓靜止的花磚圖案「活」過來。點下方縮圖，或用左右箭頭切換不同花磚的動畫；影片播完會自動接著播下一支。</p>
+    <p class="sec-desc manual">讓靜止的花磚圖案「活」過來。點下方縮圖，<br class="dbr">或用左右箭頭切換不同花磚的動畫；影片播完會自動接著播下一支。</p>
     <div class="vd-stage">
       <video id="vd-player" playsinline muted preload="metadata" controls></video>
       <button class="vd-arrow vd-prev" onclick="vdGo(-1)" aria-label="上一支">‹</button>
@@ -50,7 +50,7 @@
   </div>
 </div>
 <script>
-var VD = ['narcissus','rose','lotus','orchid','osmanthus','sunflower'], vdI = 0, vdAuto = true;
+var VD = ['narcissus','wisteria','chrysanthemum','orchid','sunflower','peony','rose','jasmine','osmanthus','plum','lotus'], vdI = 0, vdAuto = true;
 function vdLoad(i, play) {
   vdI = (i + VD.length) % VD.length;
   var k = VD[vdI], v = document.getElementById('vd-player'), f = FD[k];
